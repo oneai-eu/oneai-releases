@@ -3105,7 +3105,7 @@
       "notes": "Added 2026-10-16. Served by GreenPT (GreenPT BV, Utrecht) from EU inference in France (Scaleway, Paris) and Finland. Vision and tool calls verified live 2026-10-16; reasoning tokens bill as output."
     },
     "oneai-kimi-k3.1": {
-      "display_name": "Kimi K3.1",
+      "display_name": "Kimi K3.1 Pro",
       "provider": "moonshotai",
       "hoster": "oneai",
       "location": "germany",
