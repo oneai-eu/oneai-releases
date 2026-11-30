@@ -1,0 +1,30 @@
+{
+  "product": "oneglue",
+  "version": "v0.319.0",
+  "date": "2026-11-30",
+  "breaking": false,
+  "highlights": [
+    "After signing in you land on the linked password or entry instead of the start page (passkey, Microsoft and GitHub sign-in).",
+    "A link on the general address oneglue.dev still reaches the entry, without a new sign-in when your browser already knows your tenant.",
+    "When oneAI looks up passwords, OneGlue supplies the direct link into your tenant."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 1,
+    "fixes": 2,
+    "security": 1
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
