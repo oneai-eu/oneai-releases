@@ -690,6 +690,7 @@
         ],
         "thinking": "adaptive"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's fastest and most cost-efficient model for high-volume everyday tasks, with 1M context. EU-resident."
       },
@@ -759,6 +760,7 @@
         ],
         "thinking": "adaptive"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's fastest and most cost-efficient model for high-volume everyday tasks, with 1M context. Global endpoint, no EU data residency."
       },
@@ -960,6 +962,7 @@
         "thinking": "adaptive",
         "off": "between_tools"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's fast Sonnet for everyday coding, agentic and enterprise work, with 1M context. EU-resident."
       },
@@ -1025,6 +1028,7 @@
         "thinking": "adaptive",
         "off": "between_tools"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's fast Sonnet for everyday coding, agentic and enterprise work, with 1M context. Global endpoint, no EU data residency."
       },
@@ -1089,6 +1093,7 @@
         ],
         "thinking": "adaptive"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's most advanced Opus model for long-running agents, coding, and professional work with 1M context. EU-resident."
       },
@@ -1153,6 +1158,7 @@
         ],
         "thinking": "adaptive"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's most advanced Opus model for long-running agents, coding, and professional work with 1M context. Global endpoint, no EU data residency."
       },
@@ -1218,6 +1224,7 @@
         "thinking": "adaptive",
         "off": "unsupported"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's most capable Opus model for coding, knowledge work, and long-running agentic tasks with 1M context. EU-resident."
       },
@@ -1283,6 +1290,7 @@
         "thinking": "adaptive",
         "off": "unsupported"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's most capable Opus model for coding, knowledge work, and long-running agentic tasks with 1M context. Global endpoint, no EU data residency."
       },
@@ -1349,6 +1357,7 @@
         "thinking": "adaptive",
         "off": "unsupported"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's ultra-frontier model for the most demanding reasoning, coding, and long-horizon agentic work with 1M context. EU-resident."
       },
@@ -1407,6 +1416,7 @@
         "thinking": "adaptive",
         "off": "unsupported"
       },
+      "mid_conversation_system": true,
       "description": {
         "en": "Anthropic's ultra-frontier model for the most demanding reasoning, coding, and long-horizon agentic work with 1M context. Global endpoint, no EU data residency."
       },
