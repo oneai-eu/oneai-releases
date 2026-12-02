@@ -8,8 +8,14 @@
       "name": "OneGlue",
       "description": "Internal IT Documentation & Secret Management",
       "source_repo": "https://github.com/oneai-eu/oneglue",
-      "latest": "v0.319.0",
+      "latest": "v0.320.2",
       "releases": [
+        {
+          "version": "v0.320.2",
+          "date": "2026-12-02",
+          "breaking": false,
+          "path": "oneglue/v0.320.2"
+        },
         {
           "version": "v0.319.0",
           "date": "2026-11-30",

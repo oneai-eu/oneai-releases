@@ -1,0 +1,31 @@
+{
+  "product": "oneglue",
+  "version": "v0.320.2",
+  "date": "2026-12-02",
+  "breaking": false,
+  "highlights": [
+    "Organizations can carry an external customer number, for example from your ERP, shown on the organization and findable in search.",
+    "Tenant admins export the organization list as an Excel-ready CSV and import customer numbers back with a preview before applying.",
+    "oneAI gets the complete organization list, also beyond 500 organizations, and can find an organization by its customer number.",
+    "New personal API keys get an expiry date by default."
+  ],
+  "categories": {
+    "features": 2,
+    "improvements": 2,
+    "fixes": 0,
+    "security": 0
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
