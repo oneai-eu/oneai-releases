@@ -123,6 +123,10 @@
           "uniqueItems": true,
           "items": { "enum": ["advanced", "stream", "vision", "multimodal"] }
         },
+        "mid_conversation_tool_changes": {
+          "description": "Anthropic only: the model takes tool_addition / tool_removal blocks by reference (beta mid-conversation-tool-changes-2026-07-01), so the app forwards a tool change natively. Requires mid_conversation_system, since the blocks travel in a system message. Absent means the app folds tool changes into the tools list.",
+          "const": true
+        },
         "mid_conversation_system": {
           "description": "Anthropic only: the model takes a role \"system\" message inside messages, so the app sends a system message from later in a conversation natively. Absent means it does not, and the app sends such a message as an annotated user message.",
           "const": true
@@ -242,7 +246,8 @@
         "input_cents_per_mtok_above_200k": ["cached_cents_per_mtok_above_200k", "output_cents_per_mtok_above_200k"],
         "cached_cents_per_mtok_above_200k": ["input_cents_per_mtok_above_200k", "output_cents_per_mtok_above_200k"],
         "output_cents_per_mtok_above_200k": ["input_cents_per_mtok_above_200k", "cached_cents_per_mtok_above_200k"],
-        "replaced_by": ["status"]
+        "replaced_by": ["status"],
+        "mid_conversation_tool_changes": ["mid_conversation_system"]
       },
       "allOf": [
         { "$ref": "#/$defs/manualOnly" },
@@ -261,6 +266,7 @@
                 { "required": ["capabilities"] },
                 { "required": ["reasoning"] },
                 { "required": ["mid_conversation_system"] },
+                { "required": ["mid_conversation_tool_changes"] },
                 { "required": ["description"] },
                 { "required": ["purpose"] },
                 { "required": ["tags"] },
@@ -291,7 +297,12 @@
           },
           "then": {
             "properties": { "reasoning": { "not": { "type": "object", "required": ["thinking"] } } },
-            "not": { "required": ["mid_conversation_system"] }
+            "not": {
+              "anyOf": [
+                { "required": ["mid_conversation_system"] },
+                { "required": ["mid_conversation_tool_changes"] }
+              ]
+            }
           }
         }
       ]

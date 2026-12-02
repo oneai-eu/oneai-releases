@@ -220,6 +220,7 @@ A row that carries `status` is a **catalog row**: besides its prices it describe
                                               // by a token budget or by a level
   },
   "mid_conversation_system": true,  // Anthropic only, optional: see "System messages"
+  "mid_conversation_tool_changes": true,  // Anthropic only, optional: see "System messages"
   "description": { "en": string, "de": string },  // de optional
   "purpose": {                    // optional: input for the Auto routing classifier
     "text": string,
@@ -263,6 +264,8 @@ Each field is checked against `route.backend`, because no other backend reads it
 A client may send a system message in the middle of a conversation (Claude Code sends one after every tool round). `mid_conversation_system: true` says the model takes it natively, as a `role: "system"` message inside `messages`, so the app sends it there. Without the field the app sends it as a user message wrapped in `<system-reminder>`, because the model answers a native one with a 400. The system messages a conversation starts with always form the system prompt.
 
 Only `anthropic` rows carry it; every other backend decides for itself (OpenAI, Mistral and the Chat Completions backends take a system message anywhere, Gemini nowhere). Set it from Anthropic's model list for mid-conversation system messages: on 2026-12-02 Claude Opus 5, Opus 5.5, Opus 4.8, Fable 5 / 5.1 / 5.2, Sonnet 5.5 and Haiku 5.5 take it, Claude Sonnet 5 and Haiku 4.5 do not.
+
+`mid_conversation_tool_changes: true` says the model also takes `tool_addition` / `tool_removal` blocks by reference (beta `mid-conversation-tool-changes-2026-07-01`, the form Vertex offers). The app then forwards a tool change natively, with a tool first defined mid-conversation appended to `tools` with `defer_loading`, so a tool change no longer costs the prompt cache. Without the field the app folds tool changes into `tools`. It requires `mid_conversation_system`, since the blocks travel in a system message. Anthropic offers tool changes on the same models as mid-conversation system messages.
 
 ### Route
 
