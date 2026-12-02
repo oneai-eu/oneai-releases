@@ -123,6 +123,10 @@
           "uniqueItems": true,
           "items": { "enum": ["advanced", "stream", "vision", "multimodal"] }
         },
+        "mid_conversation_system": {
+          "description": "Anthropic only: the model takes a role \"system\" message inside messages, so the app sends a system message from later in a conversation natively. Absent means it does not, and the app sends such a message as an annotated user message.",
+          "const": true
+        },
         "reasoning": {
           "oneOf": [
             { "const": false },
@@ -256,6 +260,7 @@
                 { "required": ["max_output_tokens"] },
                 { "required": ["capabilities"] },
                 { "required": ["reasoning"] },
+                { "required": ["mid_conversation_system"] },
                 { "required": ["description"] },
                 { "required": ["purpose"] },
                 { "required": ["tags"] },
@@ -285,7 +290,8 @@
             "properties": { "route": { "type": "object", "properties": { "backend": { "not": { "const": "anthropic" } } } } }
           },
           "then": {
-            "properties": { "reasoning": { "not": { "type": "object", "required": ["thinking"] } } }
+            "properties": { "reasoning": { "not": { "type": "object", "required": ["thinking"] } } },
+            "not": { "required": ["mid_conversation_system"] }
           }
         }
       ]
