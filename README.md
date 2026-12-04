@@ -114,13 +114,6 @@ oneai-releases/
 ├── oneai-teams/                       # oneAI Teams changelogs
 │   ├── ...
 │
-├── docker/                            # Custom Docker images
-│   └── vllm/
-│       └── Dockerfile                 # vLLM + orjson
-│
-├── .github/workflows/
-│   └── build-vllm.yml                 # vLLM image build workflow
-│
 ├── _templates/                        # Reference templates (not consumed by apps)
 │   ├── changelog_en.md.template
 │   ├── changelog_de.md.template
@@ -243,13 +236,7 @@ docker pull ghcr.io/oneai-eu/onestack-vllm:v0.28.0
 | `v0.24.0` | v0.24.0 | Previous stable (Blackwell rollback image) |
 | `latest` | Latest built | Always matches most recent version tag |
 
-**Building a new version:**
-
-1. Go to [Actions → Build OneStack vLLM Image](../../actions/workflows/build-vllm.yml)
-2. Click "Run workflow"
-3. Enter the vLLM version tag (e.g., `v0.18.0`)
-4. Set push to `true`
-5. Wait ~10 minutes for build + push
+**Building a new version:** the build sources for `onestack-vllm` moved to an internal oneStack repository (04.12.2026). Published images stay available under the tags above.
 
 ## For Contributors
 
