@@ -1,0 +1,29 @@
+{
+  "product": "oneglue",
+  "version": "v0.335.1",
+  "date": "2026-12-05",
+  "breaking": false,
+  "highlights": [
+    "Internal access to our servers now uses RSA-4096 keys throughout.",
+    "Deployments no longer pass credentials on command lines."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 0,
+    "fixes": 0,
+    "security": 2
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
