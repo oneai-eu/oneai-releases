@@ -1,0 +1,33 @@
+{
+  "product": "oneglue",
+  "version": "v0.328.1",
+  "date": "2026-12-04",
+  "breaking": false,
+  "highlights": [
+    "Agent commands that only read still run without a prompt.",
+    "Commands that upload, send, write or run something ask for your confirmation first.",
+    "Agent replies and their audit entries mask more kinds of credentials.",
+    "Sign-in sessions are bound to the address where you signed in.",
+    "Approval emails open the request in OneGlue; you decide there after signing in.",
+    "Tenant admins get a notice email when a platform administrator opens emergency read access."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 3,
+    "fixes": 0,
+    "security": 3
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}

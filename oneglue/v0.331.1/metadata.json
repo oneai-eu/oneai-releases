@@ -1,0 +1,31 @@
+{
+  "product": "oneglue",
+  "version": "v0.331.1",
+  "date": "2026-12-05",
+  "breaking": false,
+  "highlights": [
+    "The editor's content-cleaning library is updated to fix a known vulnerability.",
+    "Signed access tokens for actions on your systems are checked more strictly.",
+    "Tenant exports no longer contain passkey public keys.",
+    "The audit chain is hardened further."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 0,
+    "fixes": 0,
+    "security": 4
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}

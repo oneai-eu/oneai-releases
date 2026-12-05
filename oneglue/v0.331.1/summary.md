@@ -1,0 +1,1 @@
+OneGlue v0.331.1: security update; the editor's content-cleaning library is updated to fix a known vulnerability; signed access tokens for actions on your systems are checked more strictly; tenant exports no longer contain passkey public keys; the audit chain is hardened further. Nothing changes in how you use OneGlue.
