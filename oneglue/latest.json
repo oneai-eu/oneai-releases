@@ -1,7 +1,7 @@
 {
   "product": "oneglue",
-  "version": "v0.328.1",
-  "date": "2026-12-04",
+  "version": "v0.331.1",
+  "date": "2026-12-05",
   "breaking": false,
   "languages": [
     "de",
@@ -9,5 +9,5 @@
     "es",
     "fr"
   ],
-  "changelog_url_pattern": "https://raw.githubusercontent.com/oneai-eu/oneai-releases/main/oneglue/v0.328.1/changelog_{lang}.md"
+  "changelog_url_pattern": "https://raw.githubusercontent.com/oneai-eu/oneai-releases/main/oneglue/v0.331.1/changelog_{lang}.md"
 }
