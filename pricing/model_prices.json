@@ -15,7 +15,7 @@
     "notes": "One typical oneAI request: the workload the chat model picker's cost-to-capability meter prices every row at, in place of the Artificial Analysis benchmark task, whose millions of cache reads per task make a row's cache rate decide its whole cost. Display only, never read by billing. input_tokens and output_tokens are per request. A row's output is scaled by its benchmark's output tokens per task over reference_output_tokens_per_task (the median over the active benchmarked rows), so a verbose model costs more. cache_hit_share is the share of input served from cache, per hoster, with default for every hoster not listed; weber.cloud reports no cache hits. basis 'estimate' until the figures are measured from llm_usage (see README.md, Cost profile).",
     "input_tokens": 30000,
     "output_tokens": 1500,
-    "reference_output_tokens_per_task": 26086,
+    "reference_output_tokens_per_task": 25745,
     "cache_hit_share": {
       "default": 0.6,
       "weber": 0
@@ -2988,7 +2988,8 @@
       "provider": "qwen",
       "hoster": "weber",
       "location": "baden-wuerttemberg",
-      "status": "active",
+      "status": "retired",
+      "replaced_by": "qwen4-35b-a3b",
       "route": {
         "backend": "weber",
         "upstream_model": "qwen/qwen3.8-27b",
@@ -3023,6 +3024,7 @@
       "output_cents_per_mtok": 100,
       "manual_only": true,
       "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI.",
+      "notes": "Added 2026-09-07. RETIRED 2026-12-06: weber.cloud lists Qwen3.8 27B as Legacy since releasing Qwen4 35B-A3B on 2026-12-04. Stored references resolve to replaced_by; prices kept for older app versions, and weber.cloud still serves the model.",
       "benchmark": {
         "intelligence_index": 27.55,
         "tokens_per_task": {
