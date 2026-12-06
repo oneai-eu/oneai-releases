@@ -343,6 +343,7 @@ Reasoning models are measured at several efforts, and the score moves a lot with
 | *none*: `gpt-5.5-pro`, `grok-4.7` (+ `-global`), `mistral-euaiact-finetuned`, `oneai-*` | - | not scored, no medium variant, or not a public model |
 | *none*: `kimi-k3`, `glm-5.3`, `glm-5.3-flash`, `minimax-m3` | - | added 2026-10-16 without a benchmark; not yet read from Artificial Analysis |
 | *none*: `kimi-k3.1-pro` | - | added 2026-11-25 without a benchmark; not yet read from Artificial Analysis |
+| *none*: `qwen4-35b-a3b` | - | Artificial Analysis scores only the xhigh variant, on Index v5.0.2 rather than this file's version, and publishes no readable per-task token breakdown |
 
 ### How the app turns it into a tier
 
