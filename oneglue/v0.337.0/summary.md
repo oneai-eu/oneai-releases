@@ -1,0 +1,1 @@
+OneGlue v0.337.0: security update; links to content in organizations you cannot access no longer reveal whether it exists; redeeming a new invitation invalidates old, unused recovery codes; a password change and its audit log entry are always saved together. Nothing changes in how you use OneGlue.

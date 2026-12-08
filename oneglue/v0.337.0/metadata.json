@@ -1,0 +1,30 @@
+{
+  "product": "oneglue",
+  "version": "v0.337.0",
+  "date": "2026-12-08",
+  "breaking": false,
+  "highlights": [
+    "Links to content in organizations you cannot access no longer reveal whether that content exists.",
+    "Redeeming a new invitation invalidates old, unused recovery codes.",
+    "Creating or changing a password and its audit log entry are always saved together."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 0,
+    "fixes": 0,
+    "security": 3
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
