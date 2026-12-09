@@ -1,0 +1,1 @@
+OneGlue v0.338.0: security update; GlueAgent commands that query another Windows computer only run without a prompt for computers of your tenant that you can see, unknown targets ask once; passkey public keys are additionally stored encrypted; two automated code-scanning findings are fixed. The only change in use is the new prompt for unknown target computers.
