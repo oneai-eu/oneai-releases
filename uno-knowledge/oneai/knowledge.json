@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "product": "oneai",
-  "release": "v2026.11.23",
-  "previous_release": "v2026.11.08",
-  "updated_at": "2026-11-23T11:44:17.610Z",
+  "release": "v2026.12.13",
+  "previous_release": "v2026.11.23",
+  "updated_at": "2026-12-13T17:19:19.399Z",
   "topics": {
     "account-security": [
       {
@@ -22,9 +22,9 @@
       },
       {
         "id": "agents",
-        "text": "You can build agents: reusable assistants that use your projects' knowledge and connected tools and run on demand or on a schedule. Start from a ready-made template, for sales, finance, office, operations or compliance, or from scratch. Any member can create one unless an admin restricts it. An agent asks a person to approve actions that change something, a run can wait for approval or be cancelled, and an admin sets its defaults and approvers.",
+        "text": "Agents are now part of Workflows, in the Workflows area of the sidebar and marked beta. A workflow is an automation you build on a canvas: it starts on demand, on a schedule or on its own, runs one or more agents that use your projects' knowledge and connected tools, and can pause for a person to approve an action before anything changes. Any agents you had before were carried over as your own private workflows, switched off until you turn them on.",
         "since": "v2026.10.25",
-        "updated": "v2026.10.25"
+        "updated": "v2026.12.13"
       },
       {
         "id": "convert-document",
@@ -46,15 +46,21 @@
       },
       {
         "id": "agent-triggers",
-        "text": "Besides running on demand or on a schedule, an agent can start on its own: from an incoming webhook, when a connected system reports an event, when a file is added to a space, when a new row is added to a dataset, or when another agent finishes. You choose the trigger when you build the agent, and a run started by a trigger always asks for approval before it changes anything.",
+        "text": "Besides running on demand or on a schedule, a workflow can start on its own: when a file is added to a space, when a connected app reports an event, when you start it from a chat, or from a webhook with its own address and secret. You pick up to three triggers as you build the workflow.",
         "since": "v2026.11.08",
-        "updated": "v2026.11.08"
+        "updated": "v2026.12.13"
       },
       {
-        "id": "agent-result-actions",
-        "text": "An agent can finish by doing one thing with its result through a connected app, for example drafting or sending an Outlook email, creating a task in HubSpot or ClickUp, opening a GitHub issue, or adding a row to a dataset. Only apps you have connected are offered, and the step follows the agent's approval setting.",
-        "since": "v2026.11.08",
-        "updated": "v2026.11.08"
+        "id": "workflow-steps",
+        "text": "A workflow is built from steps: an agent step that does the thinking, a step that turns its result into an HTML, PDF or Markdown file for later steps, an \"Ask for input\" step that pauses until you answer (with an optional email and time limit), an approval step, a branch that runs only when a condition holds, and a step that sets a value for later steps. A finishing step can email the result to chosen people and teams or save it to a space.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
+      },
+      {
+        "id": "workflow-spending",
+        "text": "You can set a spending limit for a single workflow run; a run that reaches it stops and is marked \"Quota exceeded\". Separately, an admin sets what happens when the organization's budget is used up: workflow runs either switch to the included oneAI Standard model or stop until the budget is topped up.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
       },
       {
         "id": "workspaces",
@@ -64,9 +70,15 @@
       },
       {
         "id": "agent-sharing",
-        "text": "You can hand one of your agents to another member, who becomes its owner and is notified. Where an org admin has turned it on, sharing an agent, or changing a shared one, first needs an admin's approval, and until then only the person who made it can use it.",
+        "text": "An agent you build in a workflow can be kept private or shared with a team or your whole organization. Where an org admin has turned it on, sharing an agent with a team or the organization, or changing a shared one, first needs an admin's approval, and until then only you can use it.",
         "since": "v2026.11.23",
-        "updated": "v2026.11.23"
+        "updated": "v2026.12.13"
+      },
+      {
+        "id": "skills-marketplace",
+        "text": "When you build a workflow you can give an agent extra skills from a Skills marketplace, opened from the Workflows area. It offers skills checked by oneAI, skills your company has published, and your own. Where an org admin allows it, you can publish one of your own skills for your whole company to use.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
       }
     ],
     "artifacts": [
@@ -84,21 +96,33 @@
       },
       {
         "id": "canvas-version-history",
-        "text": "Every save of an interactive app (canvas) is kept in a version history, where you can restore an earlier version or mark a version as working so it is always kept. Recent versions and any you have marked as working are retained.",
+        "text": "Every save of an interactive app is kept in a version history, where you can restore an earlier version or mark a version as working so it is always kept. The newest versions and any you have marked as working are retained.",
         "since": "v2026.11.08",
-        "updated": "v2026.11.08"
+        "updated": "v2026.12.13"
       },
       {
         "id": "app-trash",
-        "text": "A deleted app (canvas) goes to a trash and can be restored for a limited time. Its public share link and custom domain are switched off the moment it is deleted and stay off after a restore, so you would share it again to get a new link.",
+        "text": "A deleted app goes to a trash and can be restored for a limited time. Its public share link and custom domain are switched off the moment it is deleted and stay off after a restore, so you would share it again to get a new link.",
         "since": "v2026.11.08",
-        "updated": "v2026.11.08"
+        "updated": "v2026.12.13"
       },
       {
         "id": "dashboards",
         "text": "In a dataset the assistant can build a dashboard of charts and key figures, with comparisons against a previous period or a target, and in a visual style you can ask for. A dashboard opens from the chat and lives on a Dashboards tab in the dataset and in projects that use it, refreshing from the data each time you open it. An admin can limit who may build them.",
         "since": "v2026.11.23",
         "updated": "v2026.11.23"
+      },
+      {
+        "id": "artifact-rename",
+        "text": "You can rename an artifact from the three-dot menu on it, if you can edit it. Links, chats and shares keep working under the new name.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
+      },
+      {
+        "id": "public-apps",
+        "text": "When you share an app with a public link, visitors see the version you marked as published. Changes you make afterwards stay as a draft until you publish them, so new visitors never see work in progress.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
       }
     ],
     "chats": [
@@ -119,6 +143,26 @@
         "text": "For a task with several steps the assistant shows a plan in the chat, with each step and its progress, so you can follow what it is doing.",
         "since": "v2026.11.08",
         "updated": "v2026.11.08"
+      },
+      {
+        "id": "new-chat-project",
+        "text": "When you start a new chat you can choose which project it opens in, instead of it always opening in the one you are in. You can also set a default project for new chats in your preferences.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
+      },
+      {
+        "id": "mine-all-filter",
+        "text": "The chats, apps and artifacts lists have an \"All\" and \"Mine\" switch. \"All\" shows everything you can see, including items colleagues made in shared projects, and \"Mine\" narrows it to what you created.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
+      }
+    ],
+    "compliance": [
+      {
+        "id": "ai-disclosure",
+        "text": "If you ask whether you are dealing with a human or an AI, the assistant always answers plainly that it is an AI and never claims to be human. This holds in chats, in workflow runs and when you talk to Uno, whatever a persona or other instructions say.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
       }
     ],
     "getting-started": [
@@ -173,6 +217,18 @@
         "text": "For some models oneAI shows a confirmation before you use them, advising you not to enter personal or confidential data and letting you pick another model instead. It appears only for certain models, and only when you switch to one.",
         "since": "v2026.11.23",
         "updated": "v2026.11.23"
+      },
+      {
+        "id": "per-chat-model",
+        "text": "Each chat keeps its own choice of model, reasoning effort and image-generation model, so moving between chats restores what you picked in each one.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
+      },
+      {
+        "id": "auto-cost-quality",
+        "text": "Where your organization offers the Auto model, which picks a model for each message, an admin can set whether Auto leans toward lower cost or higher quality.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
       }
     ],
     "private-models": [
@@ -186,9 +242,9 @@
     "projects": [
       {
         "id": "project-apps-tab",
-        "text": "Interactive apps the assistant builds for you in a chat (shown as a canvas) now appear on their own **Apps** tab in a project, listed separately from documents and files. From there an app can be opened, used, and shared with a link, rather than being mixed in among the project's artifacts.",
+        "text": "The interactive apps the assistant builds for you in a chat appear on their own Apps tab in a project, and in a dedicated Apps area of the app, listed apart from documents and files. An app opens on its own page to be used; you change it by asking the assistant in the chat that built it, and you can share it with a link.",
         "since": "v2026.09.27",
-        "updated": "v2026.09.27"
+        "updated": "v2026.12.13"
       },
       {
         "id": "project-favorites",
@@ -209,10 +265,10 @@
         "updated": "v2026.11.08"
       },
       {
-        "id": "project-tags",
-        "text": "You can add personal tags to projects, chats and artifacts and filter by them, including requiring all of several tags at once. Tags are personal: they only change your own view and never affect what colleagues see.",
-        "since": "v2026.11.08",
-        "updated": "v2026.11.08"
+        "id": "project-folders",
+        "text": "You organize your projects, chats, apps and artifacts into personal folders, using the folder bar shown on each list or the \"Add to folder\" action. One item can sit in several folders. Folders are personal: they only change your own view and never affect what colleagues see.",
+        "since": "v2026.12.13",
+        "updated": "v2026.12.13"
       }
     ],
     "spaces": [
