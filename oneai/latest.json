@@ -1,8 +1,8 @@
 {
   "product": "oneai",
-  "version": "v2026.11.08",
-  "date": "2026-11-09",
-  "breaking": true,
+  "version": "v2026.12.13",
+  "date": "2026-12-13",
+  "breaking": false,
   "languages": [
     "de",
     "en",
@@ -19,5 +19,5 @@
     "developer": "developer.md",
     "summary": "summary.md"
   },
-  "changelog_url_pattern": "https://raw.githubusercontent.com/oneai-eu/oneai-releases/main/oneai/v2026.11.08/changelog_{lang}.md"
+  "changelog_url_pattern": "https://raw.githubusercontent.com/oneai-eu/oneai-releases/main/oneai/v2026.12.13/changelog_{lang}.md"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-12-10T10:00:00.000Z",
+  "last_updated": "2026-12-13T17:25:24.053Z",
   "repository": "https://github.com/oneai-eu/oneai-releases",
   "base_url": "https://raw.githubusercontent.com/oneai-eu/oneai-releases/main",
   "products": {
@@ -406,8 +406,14 @@
       "name": "oneAI",
       "description": "Enterprise AI Governance Platform",
       "source_repo": "https://github.com/0codekit/oneai",
-      "latest": "v2026.11.08",
+      "latest": "v2026.12.13",
       "releases": [
+        {
+          "version": "v2026.12.13",
+          "date": "2026-12-13",
+          "breaking": false,
+          "path": "oneai/v2026.12.13"
+        },
         {
           "version": "v2026.11.08",
           "date": "2026-11-09",

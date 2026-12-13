@@ -1,0 +1,36 @@
+{
+  "product": "oneai",
+  "version": "v2026.12.13",
+  "date": "2026-12-13",
+  "github_release_url": "https://forgejo.onedeploy.dev/oneai/oneai/releases/tag/v2026.12.13",
+  "breaking": false,
+  "highlights": [
+    "Agenten ziehen in die neuen Workflows um",
+    "Eigene Lizenz- und Abrechnungsplattform für On-Premise und Partner",
+    "Dokumente und Videos bis 500 MB jetzt durchsuchbar",
+    "Sprache läuft jetzt auf eigenen deutschen Servern statt bei OpenAI",
+    "Compliance-Muster erkennen jetzt deutlich mehr"
+  ],
+  "categories": {
+    "features": 4,
+    "improvements": 0,
+    "fixes": 0,
+    "security": 0
+  },
+  "languages": [
+    "de",
+    "en",
+    "fr",
+    "es",
+    "it"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_fr": "changelog_fr.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_it": "changelog_it.md",
+    "developer": "developer.md",
+    "summary": "summary.md"
+  }
+}

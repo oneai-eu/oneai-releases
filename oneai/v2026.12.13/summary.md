@@ -1,0 +1,1 @@
+**v2026.12.13** — The biggest overhaul since OneAI launched: agents now run as workflows on a visual canvas, alongside a dedicated licensing platform for on-premise, searchable documents and videos up to 500 MB, and our own German AI voices.
