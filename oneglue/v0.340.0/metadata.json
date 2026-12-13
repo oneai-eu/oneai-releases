@@ -1,0 +1,32 @@
+{
+  "product": "oneglue",
+  "version": "v0.340.0",
+  "date": "2026-12-13",
+  "breaking": false,
+  "highlights": [
+    "A sessions overview shows your sign-ins with IP address, country and provider and marks new IP addresses; sessions end no later than 24 hours after sign-in.",
+    "Notes on password entries are now stored encrypted; viewing and search work as before.",
+    "An unusually large number of password reveals in a short time is confirmed once with your passkey.",
+    "Tenant admins receive an email when someone becomes an administrator or gets access to the platform administration.",
+    "The Trust page describes how your data is protected."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 0,
+    "fixes": 0,
+    "security": 5
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
