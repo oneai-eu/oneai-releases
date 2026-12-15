@@ -1,0 +1,32 @@
+{
+  "product": "oneglue",
+  "version": "v0.341.0",
+  "date": "2026-12-16",
+  "breaking": false,
+  "highlights": [
+    "Tenant admins build teams of people and the organizations they look after, with view or edit rights, and see before saving who gains or loses access.",
+    "New people can be invited straight into a team; the invite dialog now starts with a team and no tenant role.",
+    "Team suggestions come from past usage and become a team only after review.",
+    "Existing access does not change with this update.",
+    "The AI agent offers and allows approval of diagnostic and repair commands only to people who can edit the device."
+  ],
+  "categories": {
+    "features": 3,
+    "improvements": 0,
+    "fixes": 0,
+    "security": 1
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
