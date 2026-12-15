@@ -1636,11 +1636,11 @@
       },
       "sort": 115,
       "input_cents_per_mtok": 70,
-      "cached_cents_per_mtok": 0,
+      "cached_cents_per_mtok": 7,
       "output_cents_per_mtok": 210,
       "manual_only": true,
       "manual_only_reason": "Mistral Large 4 (v26.10); maintained manually until mistral.ts scraper adds mistral-large-4.",
-      "notes": "Added 2026-11-11 for Mistral Large 4 (v26.10, released 2026-10-29), which supersedes both Mistral Large 3 (mistral-large-2512) and Mistral Medium 3.5 (mistral-medium-2508), deprecated upstream 2026-10-31. Read from mistral.ai/pricing/api: $0.70 input / $2.10 output per 1M tokens; cached set to 0 because MistralBackend does not report cached tokens. 1M (1,048,576) context window and reasoning efforts low|medium|high verified live against api.mistral.ai 2026-11-11. Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for Mistral Large 4 (v26.10, released 2026-10-29), which supersedes both Mistral Large 3 (mistral-large-2512) and Mistral Medium 3.5 (mistral-medium-2508), deprecated upstream 2026-10-31. Read from mistral.ai/pricing/api: $0.70 input / $2.10 output per 1M tokens; cached set to 0 because MistralBackend did not report cached tokens. CHANGED 2026-12-15: cached 7 ($0.07 per 1M, 10 % of input), from Mistral's price list; Mistral reports cache hits in usage.prompt_tokens_details.cached_tokens. 1M (1,048,576) context window and reasoning efforts low|medium|high verified live against api.mistral.ai 2026-11-11. Not seed_default: orgs opt in."
     },
     "mistral-euaiact-finetuned": {
       "display_name": "Mistral EU AI Act Fine-tuned",

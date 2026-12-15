@@ -19,8 +19,9 @@
 // never bleed across cards. Prices without a preceding Input/Output label
 // (per-page OCR, embeddings, batch rates) are ignored.
 //
-// Mistral doesn't publish a cached price — we emit 0 for that field, which
-// matches what the JSON already records for every Mistral model.
+// The pricing page shows no cached price for these models, so we emit 0 for
+// that field, the catalog's mark for "no cached rate published": oneAI bills a
+// cache hit on such a row at the input rate (pricing/README.md → Mistral).
 
 import type { ScraperResult, TokenPrice } from "./types.ts";
 
