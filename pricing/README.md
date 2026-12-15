@@ -163,7 +163,7 @@ Three rules for maintaining it:
 ### Provider-Specific Notes
 
 - **Anthropic**: `input_cents_per_mtok` reflects the cache-write price (1.25× base). Cache reads use `cached_cents_per_mtok`.
-- **Mistral**: no cached pricing — `cached_cents_per_mtok` is `0`.
+- **Mistral**: Mistral bills a cache hit (`usage.prompt_tokens_details.cached_tokens`) at 10 % of the input price where its price list shows a cached rate. A row records that rate (`mistral-large-4`: 7); `0` means no cached rate is published, and oneAI then bills a hit at the input rate, never as free. The scraper emits `0` for the models it reads, since mistral.ai/pricing/api shows none.
 - **Embeddings**: only `input_cents_per_mtok` is used; output and cached are `0`.
 - **Provider vs hoster**: `provider` names the model's author (what a customer picks on),
   `hoster` names which API serves it. Claude and Gemini rows are `hoster: google-vertex`;
