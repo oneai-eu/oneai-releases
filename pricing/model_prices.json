@@ -4106,6 +4106,35 @@
       "manual_only_reason": "Google image (Nano Banana 3); no image-pricing scraper in repo, per-token price re-expressed as flat per-image — manage manually.",
       "notes": "Nano Banana 3 (GA 2026-12-08). Added 2026-12-16. Same token rates as Nano Banana 2.1 on the Vertex pricing page ($1.50 input / $0.15 cached / $7.50 text output / $30.00 per 1M image-output tokens). Flat = 1K output image (1,120 tokens @ $30.00/1M = $0.0336, rounded to 3.4 cents). Global endpoint only: no eu region, no data residency, no CMEK at launch."
     },
+    "flux-3-image-klein": {
+      "provider": "bfl",
+      "type": "quality_size",
+      "pricing": {
+        "low": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        },
+        "medium": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        },
+        "high": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        },
+        "auto": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        }
+      },
+      "manual_only": true,
+      "manual_only_reason": "Black Forest Labs FLUX 3; no BFL scraper in repo. BFL prices FLUX 3 per image by resolution tier (768sq / 1k / 1.5k / 2k / 4k), so these per-size values are maintained by hand.",
+      "notes": "ADDED 2026-12-16. bfl.ai/pricing lists FLUX 3 Image Klein (5.6B, open weights) at $0.008 / $0.009 / $0.011 / $0.014 / $0.036 for 768sq / 1k / 1.5k / 2k / 4k. Measured on api.eu.bfl.ai from the staging container on 2026-12-16 via the submit response's `cost` (credits; 1 credit = 1 cent, checked against flux-2-klein-4b, which billed 1.4 credits for its $0.014 list price): width/height 1024x1024 = 0.9, 1024x1536 = 1.1, resolution 1k = 0.9, and an edit with one 1024x1024 reference image in `images[]` = 0.9, so a reference image is not billed on top. 1536x1024 is the same 1.5k tier as 1024x1536. API id `flux-3-image-klein` (POST /v1/flux-3-image-klein). It differs from FLUX.2 on the wire: reference images go in `images` (string or array, up to 10), output_format is jpeg or png only (webp → 422), unknown fields are refused (additionalProperties false, so `input_image` → 422), and the poll status passes through `Generating` before `Ready`. FLUX has no quality tiers; all four quality keys are mandatory anyway (see flux-2-klein-4b)."
+    },
     "flux-2-klein-4b": {
       "provider": "bfl",
       "type": "quality_size",
