@@ -1,13 +1,13 @@
 {
   "$schema": "./schema.json",
-  "version": "2026-12-06",
+  "version": "2026-12-16",
   "notes": "Prices in USD cents per 1,000,000 tokens (provider list prices). See README.md for the update process and the field reference. Per-model metadata: display_name (UI label), provider (the model's AUTHOR, e.g. anthropic), hoster (who serves the API we call, e.g. google-vertex), location (most specific hosting region: global | europe | germany | baden-wuerttemberg; each level implies the broader ones, so baden-wuerttemberg is also germany- and europe-hosted). location describes the DEFAULT SaaS routing; compliance-authoritative residency stays with the app's routing code, which a deployment can repoint. Anthropic entries split plain input (input_cents_per_mtok = base 1x) from cache writes (cache_write_cents_per_mtok = 5m cache-write rate); requires app >= cache-write-bucket release. An image entry may additionally carry token_pricing (text_input_cents_per_mtok / image_input_cents_per_mtok / output_cents_per_mtok): where the provider bills images per token and publishes no per-image table, the app prices from the token counts the response reports and falls back to the per-image table only when that usage is missing. tier_threshold_tokens overrides the default 200k tier boundary; tier_boundary_inclusive=true means >= instead of >. Field names *_above_200k are legacy labels: the real boundary is tier_threshold_tokens when set.",
   "benchmark_source": {
     "name": "Artificial Analysis Intelligence Index",
-    "version": "4.3",
+    "version": "5.0.2",
     "url": "https://artificialanalysis.ai/models",
-    "retrieved": "2026-10-03",
-    "notes": "A model row's optional benchmark block is display-only (the chat model picker's cost-to-capability meter) and never read by billing. intelligence_index is the Artificial Analysis Intelligence Index score of the measured variant. tokens_per_task is the average token use of one index task, derived from Artificial Analysis' per-task cost breakdown divided by the reference prices it used: input = uncached input, cache_read and cache_write = cached input, output = reasoning + answer. Token counts are price-independent, so the app re-prices them at this row's own rates. variant is the Artificial Analysis model slug that was measured; effort is its reasoning effort. Rows are matched to oneAI's DEFAULT effort (medium); where that variant was not measured the nearest measured one is used and effort says so. A -global twin carries the same benchmark as its EU row. A row without a benchmark has no measured variant matching what oneAI sends and shows no meter."
+    "retrieved": "2026-12-16",
+    "notes": "A model row's optional benchmark block is display-only (the chat model picker's cost-to-capability meter) and never read by billing. intelligence_index is the Artificial Analysis Intelligence Index score of the measured variant. tokens_per_task is the average token use of one index task, derived from Artificial Analysis' per-task cost breakdown divided by the reference prices it used: input = uncached input, cache_read and cache_write = cached input, output = reasoning + answer. Token counts are price-independent, so the app re-prices them at this row's own rates. variant is the Artificial Analysis model slug that was measured; effort is its reasoning effort. Rows are matched to oneAI's DEFAULT effort (medium); where that variant was not measured, a variant one effort step away (low or high) or a model's single published variant is used and effort says so. A variant two or more steps away is not used: since Index v5 the effort spread is too wide (Opus 5.5: 35 at low, 58 at max). A -global twin carries the same benchmark as its EU row. A row without a benchmark has no measured variant matching what oneAI sends and shows no meter."
   },
   "cost_profile": {
     "basis": "estimate",
@@ -15,7 +15,7 @@
     "notes": "One typical oneAI request: the workload the chat model picker's cost-to-capability meter prices every row at, in place of the Artificial Analysis benchmark task, whose millions of cache reads per task make a row's cache rate decide its whole cost. Display only, never read by billing. input_tokens and output_tokens are per request. A row's output is scaled by its benchmark's output tokens per task over reference_output_tokens_per_task (the median over the active benchmarked rows), so a verbose model costs more. cache_hit_share is the share of input served from cache, per hoster, with default for every hoster not listed; weber.cloud reports no cache hits. basis 'estimate' until the figures are measured from llm_usage (see README.md, Cost profile).",
     "input_tokens": 30000,
     "output_tokens": 1500,
-    "reference_output_tokens_per_task": 26086,
+    "reference_output_tokens_per_task": 50993,
     "cache_hit_share": {
       "default": 0.6,
       "weber": 0
@@ -116,27 +116,16 @@
         "quality"
       ],
       "sort": 210,
-      "input_cents_per_mtok": 400,
-      "cache_write_cents_per_mtok": 500,
-      "cached_cents_per_mtok": 40,
-      "output_cents_per_mtok": 2000,
-      "input_cents_per_mtok_above_200k": 800,
-      "cache_write_cents_per_mtok_above_200k": 1000,
-      "cached_cents_per_mtok_above_200k": 80,
-      "output_cents_per_mtok_above_200k": 3000,
+      "input_cents_per_mtok": 500,
+      "cache_write_cents_per_mtok": 625,
+      "cached_cents_per_mtok": 50,
+      "output_cents_per_mtok": 3000,
+      "input_cents_per_mtok_above_200k": 1000,
+      "cache_write_cents_per_mtok_above_200k": 1250,
+      "cached_cents_per_mtok_above_200k": 100,
+      "output_cents_per_mtok_above_200k": 4500,
       "tier_threshold_tokens": 272000,
-      "notes": "CORRECTED 2026-09-07 (was 500/625/50/3000 short and 1000/1250/100/4500 long — OVER-billing input/cached/cache-write by 1.25x and output by 1.5x): the old base rates were stale. Re-entered from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing): short context $4.00 input / $0.40 cached / $5.00 cache-write / $20.00 output; long context $8.00 / $0.80 / $10.00 / $30.00. PROMOTIONAL RATE: the page footnote states Sol's promotional pricing runs 'at least through November 21, 2026' — re-check after that date, this row will rise. GPT-5.6 Sol (flagship). Alias 'gpt-5.6' resolves here — add a 'gpt-5.6' key if the app sends the bare alias as wire model (billing matches exact wire ID). Derived relationships re-verified and unchanged: cache_write=1.25x uncached input; >272K tier (strict >, threshold 272000) = 2x input / 1.5x output, cached & cache_write scaling with input. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at base input rate (undercharge). Standard tier only — Batch and Flex (half Standard) and Fast (2x Standard) are not expressible in this format.",
-      "benchmark": {
-        "intelligence_index": 39.24,
-        "tokens_per_task": {
-          "input": 20389,
-          "cache_read": 370514,
-          "cache_write": 23550,
-          "output": 7874
-        },
-        "effort": "medium",
-        "variant": "gpt-5-6-sol-medium"
-      }
+      "notes": "CORRECTED 2026-09-07 (was 500/625/50/3000 short and 1000/1250/100/4500 long — OVER-billing input/cached/cache-write by 1.25x and output by 1.5x): the old base rates were stale. Re-entered from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing): short context $4.00 input / $0.40 cached / $5.00 cache-write / $20.00 output; long context $8.00 / $0.80 / $10.00 / $30.00. GPT-5.6 Sol (flagship). Alias 'gpt-5.6' resolves here — add a 'gpt-5.6' key if the app sends the bare alias as wire model (billing matches exact wire ID). Derived relationships re-verified and unchanged: cache_write=1.25x uncached input; >272K tier (strict >, threshold 272000) = 2x input / 1.5x output, cached & cache_write scaling with input. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at base input rate (undercharge). Standard tier only — Batch and Flex (half Standard) and Fast (2x Standard) are not expressible in this format. CHANGED 2026-12-16: the promotional rate has ended (OpenAI never published the end date; it fell between 2026-11-21 and 2026-11-30). The model page and the Standard-tier table now read $5.00 input / $0.50 cached / $6.25 cache-write / $30.00 output, and above 272K input tokens $10.00 / $1.00 / $12.50 / $45.00 for the full request: the values this row held before the 2026-09-07 correction."
     },
     "gpt-5.6-terra": {
       "display_name": "GPT-5.6 Terra",
@@ -194,18 +183,7 @@
       "cached_cents_per_mtok_above_200k": 40,
       "output_cents_per_mtok_above_200k": 1800,
       "tier_threshold_tokens": 272000,
-      "notes": "CORRECTED 2026-09-07 (was 250/312.5/25/1500 short and 500/625/50/2250 long — a uniform 1.25x OVER-billing on a default: true model): the old base rates were stale. Re-entered from the OpenAI Standard-tier table: short context $2.00 input / $0.20 cached / $2.50 cache-write / $12.00 output; long context $4.00 / $0.40 / $5.00 / $18.00. GPT-5.6 Terra (balances intelligence and cost). Derived relationships re-verified and unchanged: cache_write=1.25x uncached input; >272K tier (strict >, threshold 272000) = 2x input / 1.5x output, cached & cache_write scaling with input. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at base input rate (undercharge). Standard tier only; Batch/Flex (half) and Fast (2x) are not representable.",
-      "benchmark": {
-        "intelligence_index": 30.09,
-        "tokens_per_task": {
-          "input": 21531,
-          "cache_read": 165717,
-          "cache_write": 16573,
-          "output": 5478
-        },
-        "effort": "medium",
-        "variant": "gpt-5-6-terra-medium"
-      }
+      "notes": "CORRECTED 2026-09-07 (was 250/312.5/25/1500 short and 500/625/50/2250 long — a uniform 1.25x OVER-billing on a default: true model): the old base rates were stale. Re-entered from the OpenAI Standard-tier table: short context $2.00 input / $0.20 cached / $2.50 cache-write / $12.00 output; long context $4.00 / $0.40 / $5.00 / $18.00. GPT-5.6 Terra (balances intelligence and cost). Derived relationships re-verified and unchanged: cache_write=1.25x uncached input; >272K tier (strict >, threshold 272000) = 2x input / 1.5x output, cached & cache_write scaling with input. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at base input rate (undercharge). Standard tier only; Batch/Flex (half) and Fast (2x) are not representable."
     },
     "gpt-5.6-luna": {
       "display_name": "GPT-5.6 Luna",
@@ -264,18 +242,7 @@
       "cached_cents_per_mtok_above_200k": 4,
       "output_cents_per_mtok_above_200k": 180,
       "tier_threshold_tokens": 272000,
-      "notes": "CORRECTED 2026-09-07 (was 100/125/10/600 short and 200/250/20/900 long — a uniform 5x OVER-billing, the largest error found in this file, on a default: true high-volume model): the old base rates were stale and matched no published OpenAI tier (not Standard, Batch, Flex or Fast). Re-entered from the OpenAI Standard-tier table: short context $0.20 input / $0.02 cached / $0.25 cache-write / $1.20 output; long context $0.40 / $0.04 / $0.50 / $1.80. GPT-5.6 Luna (cost-optimized, high-volume) — carries default: true, so it seeds into org_base_models for every new org, which is why the 5x error compounded fastest here. Derived relationships re-verified and unchanged: cache_write=1.25x uncached input; >272K tier (strict >, threshold 272000) = 2x input / 1.5x output, cached & cache_write scaling with input. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at base input rate (undercharge). Standard tier only; Batch/Flex (half) and Fast (2x) are not representable.",
-      "benchmark": {
-        "intelligence_index": 25.04,
-        "tokens_per_task": {
-          "input": 21693,
-          "cache_read": 131283,
-          "cache_write": 13001,
-          "output": 4486
-        },
-        "effort": "medium",
-        "variant": "gpt-5-6-luna-medium"
-      }
+      "notes": "CORRECTED 2026-09-07 (was 100/125/10/600 short and 200/250/20/900 long — a uniform 5x OVER-billing, the largest error found in this file, on a default: true high-volume model): the old base rates were stale and matched no published OpenAI tier (not Standard, Batch, Flex or Fast). Re-entered from the OpenAI Standard-tier table: short context $0.20 input / $0.02 cached / $0.25 cache-write / $1.20 output; long context $0.40 / $0.04 / $0.50 / $1.80. GPT-5.6 Luna (cost-optimized, high-volume) — carries default: true, so it seeds into org_base_models for every new org, which is why the 5x error compounded fastest here. Derived relationships re-verified and unchanged: cache_write=1.25x uncached input; >272K tier (strict >, threshold 272000) = 2x input / 1.5x output, cached & cache_write scaling with input. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at base input rate (undercharge). Standard tier only; Batch/Flex (half) and Fast (2x) are not representable."
     },
     "gpt-6-astra": {
       "display_name": "GPT-6 Astra",
@@ -332,12 +299,12 @@
       "tier_threshold_tokens": 272000,
       "notes": "ADDED 2026-09-23, the day GPT-6 shipped. Read from the OpenAI model page for gpt-6-astra: short context $10.00 input / $1.00 cached / $12.50 cache-write / $50.00 output. The page footnote prices a prompt over 272K input tokens at 2x input and cache rates and 1.5x output FOR THE FULL REQUEST, giving 2000/2500/200/7500 long; boundary is STRICT > at 272000, the same as the whole GPT-5.6 family. Cache writes are stated on the page as 1.25x the uncached input rate, which is the family constant the 5.6 rows already encode. GPT-6 Astra is the frontier rung (1.05M context, 128K max output) and does NOT carry default: true in the app, so it reaches org_base_models only when an admin enables it. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens, else cache-writes bill at the base input rate (undercharge). Standard tier only; Batch/Flex (half) and Fast (2x) are not representable.",
       "benchmark": {
-        "intelligence_index": 49.57,
+        "intelligence_index": 51.71,
         "tokens_per_task": {
-          "input": 21687,
-          "cache_read": 480445,
-          "cache_write": 29108,
-          "output": 9590
+          "input": 12396,
+          "cache_read": 1072633,
+          "cache_write": 54077,
+          "output": 18052
         },
         "effort": "medium",
         "variant": "gpt-6-astra-medium"
@@ -399,18 +366,7 @@
       "cached_cents_per_mtok_above_200k": 40,
       "output_cents_per_mtok_above_200k": 1500,
       "tier_threshold_tokens": 272000,
-      "notes": "ADDED 2026-09-23, the day GPT-6 shipped. PUBLISHED RATES COVER INPUT AND OUTPUT ONLY: $2.00 input / $10.00 output, which puts GPT-6 Sol on GPT-5.6 TERRA's input rate rather than GPT-5.6 Sol's despite the shared name. cached (20) and cache_write (250) are DERIVED, not read: cached = 0.1x input and cache_write = 1.25x input hold on every GPT-5.6 row and on the published gpt-6-astra row, so they are the family constants rather than a guess — but they are the first thing to re-check against the pricing table. The >272K tier is derived the same way (2x input and cache rates, 1.5x output, strict > at 272000): the footnote is quoted on Astra's page and the entire 5.6 family carries it, and omitting it would UNDER-bill long-context requests by 2x. Carries default: true in the app, so it seeds into org_base_models for every new org — a wrong number here compounds across every new tenant. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens. Standard tier only; Batch/Flex (half) and Fast (2x) are not representable.",
-      "benchmark": {
-        "intelligence_index": 39.81,
-        "tokens_per_task": {
-          "input": 21362,
-          "cache_read": 438620,
-          "cache_write": 20745,
-          "output": 6498
-        },
-        "effort": "medium",
-        "variant": "gpt-6-sol-medium"
-      }
+      "notes": "ADDED 2026-09-23, the day GPT-6 shipped. PUBLISHED RATES COVER INPUT AND OUTPUT ONLY: $2.00 input / $10.00 output, which puts GPT-6 Sol on GPT-5.6 TERRA's input rate rather than GPT-5.6 Sol's despite the shared name. cached (20) and cache_write (250) are DERIVED, not read: cached = 0.1x input and cache_write = 1.25x input hold on every GPT-5.6 row and on the published gpt-6-astra row, so they are the family constants rather than a guess — but they are the first thing to re-check against the pricing table. The >272K tier is derived the same way (2x input and cache rates, 1.5x output, strict > at 272000): the footnote is quoted on Astra's page and the entire 5.6 family carries it, and omitting it would UNDER-bill long-context requests by 2x. Carries default: true in the app, so it seeds into org_base_models for every new org — a wrong number here compounds across every new tenant. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens. Standard tier only; Batch/Flex (half) and Fast (2x) are not representable."
     },
     "gpt-6-luna": {
       "display_name": "GPT-6 Luna",
@@ -470,12 +426,12 @@
       "tier_threshold_tokens": 272000,
       "notes": "ADDED 2026-09-23, the day GPT-6 shipped. PUBLISHED RATES COVER INPUT AND OUTPUT ONLY: $0.10 input / $0.50 output — half of GPT-5.6 Luna's input and well under half its output, making this the cheapest model in the catalogue. cached (1) and cache_write (12.5) are DERIVED from the family constants (cached = 0.1x input, cache_write = 1.25x input), as is the >272K tier (2x input and cache rates, 1.5x output, strict > at 272000); see gpt-6-sol for why they are applied rather than omitted. The fractional cache_write is intentional and already has precedent in this file (claude-opus-5 carries 687.5). Carries default: true in the app, so it seeds into org_base_models for every new org, and it is the row a high-volume tenant will spend the most tokens against — the 5x error corrected on gpt-5.6-luna on 2026-09-07 compounded fastest for exactly that reason. REQUIRES the app's OpenAI adapter to populate cacheWriteTokens. Standard tier only; Batch/Flex (half) and Fast (2x) are not representable.",
       "benchmark": {
-        "intelligence_index": 29.93,
+        "intelligence_index": 18.45,
         "tokens_per_task": {
-          "input": 21401,
-          "cache_read": 605047,
-          "cache_write": 28465,
-          "output": 11456
+          "input": 12545,
+          "cache_read": 2353849,
+          "cache_write": 65260,
+          "output": 19823
         },
         "effort": "medium",
         "variant": "gpt-6-luna-medium"
@@ -521,9 +477,6 @@
           "data_analysis"
         ]
       },
-      "tags": [
-        "recommended"
-      ],
       "sort": 256,
       "input_cents_per_mtok": 200,
       "cache_write_cents_per_mtok": 250,
@@ -536,7 +489,219 @@
       "tier_threshold_tokens": 272000,
       "manual_only": true,
       "manual_only_reason": "OpenAI GPT-6.1 family; maintained manually from developers.openai.com/api/docs/pricing.",
-      "notes": "Added 2026-11-11 for the model released 2026-09-27 (successor to gpt-6-sol). Read from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing): <=272K input tokens $2.00 input / $0.10 cached (0.05x, half of gpt-6-sol's $0.20) / $2.50 30m cache-write (1.25x) / $10.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $4.00 / $0.20 / $5.00 / $15.00. Efforts low..max verified live against /v1/responses 2026-11-11. Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for the model released 2026-09-27 (successor to gpt-6-sol). Read from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing): <=272K input tokens $2.00 input / $0.10 cached (0.05x, half of gpt-6-sol's $0.20) / $2.50 30m cache-write (1.25x) / $10.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $4.00 / $0.20 / $5.00 / $15.00. Efforts low..max verified live against /v1/responses 2026-11-11. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 46.35,
+        "tokens_per_task": {
+          "input": 12216,
+          "cache_read": 963804,
+          "cache_write": 43627,
+          "output": 13518
+        },
+        "effort": "medium",
+        "variant": "gpt-6-1-sol-medium"
+      }
+    },
+    "gpt-6.2-sol": {
+      "display_name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "hoster": "openai",
+      "location": "global",
+      "status": "active",
+      "route": {
+        "backend": "openai",
+        "upstream_model": "gpt-6.2-sol",
+        "region": "global"
+      },
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision",
+        "multimodal"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "GPT-6.2 mid-tier model for complex reasoning, coding and agentic workflows with 1M context. Created by OpenAI."
+      },
+      "purpose": {
+        "text": "Powers complex reasoning, coding, and agentic workflows at a mid-tier price.",
+        "tier": 2,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "tags": [
+        "recommended"
+      ],
+      "sort": 257,
+      "input_cents_per_mtok": 200,
+      "cache_write_cents_per_mtok": 250,
+      "cached_cents_per_mtok": 10,
+      "output_cents_per_mtok": 1000,
+      "input_cents_per_mtok_above_200k": 400,
+      "cache_write_cents_per_mtok_above_200k": 500,
+      "cached_cents_per_mtok_above_200k": 20,
+      "output_cents_per_mtok_above_200k": 1500,
+      "tier_threshold_tokens": 272000,
+      "manual_only": true,
+      "manual_only_reason": "OpenAI GPT-6.2 family; maintained manually from developers.openai.com/api/docs/pricing.",
+      "notes": "Added 2026-12-16 for the model released 2026-11-17 (successor to gpt-6.1-sol, same price). Read from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing): <=272K input tokens $2.00 input / $0.10 cached / $2.50 30m cache-write / $10.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $4.00 / $0.20 / $5.00 / $15.00. Text and image input. Efforts verified live against /v1/responses 2026-12-16: low, medium, high, xhigh and max return 200; none and minimal return 400 ('Supported values are: low, medium, high, xhigh, and max'). Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 52.43,
+        "tokens_per_task": {
+          "input": 8150,
+          "cache_read": 1173714,
+          "cache_write": 54350,
+          "output": 13651
+        },
+        "effort": "medium",
+        "variant": "gpt-6-2-sol-medium"
+      }
+    },
+    "gpt-6.2-astra": {
+      "display_name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "hoster": "openai",
+      "location": "global",
+      "status": "active",
+      "route": {
+        "backend": "openai",
+        "upstream_model": "gpt-6.2-astra",
+        "region": "global"
+      },
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision",
+        "multimodal"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "GPT-6.2 frontier model for the hardest reasoning, coding and research work with 1M context. Created by OpenAI."
+      },
+      "purpose": {
+        "text": "Frontier model for the hardest end-to-end reasoning, coding, and research work.",
+        "tier": 3,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "sort": 258,
+      "input_cents_per_mtok": 800,
+      "cache_write_cents_per_mtok": 1000,
+      "cached_cents_per_mtok": 40,
+      "output_cents_per_mtok": 4000,
+      "input_cents_per_mtok_above_200k": 1600,
+      "cache_write_cents_per_mtok_above_200k": 2000,
+      "cached_cents_per_mtok_above_200k": 80,
+      "output_cents_per_mtok_above_200k": 6000,
+      "tier_threshold_tokens": 272000,
+      "manual_only": true,
+      "manual_only_reason": "OpenAI GPT-6.2 family; maintained manually from developers.openai.com/api/docs/pricing.",
+      "notes": "Added 2026-12-16 for the model released 2026-11-17. Same price as gpt-6.3-astra, which supersedes it; kept as a pinned Astra. Read from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing) and the model page: <=272K input tokens $8.00 input / $0.40 cached (0.05x) / $10.00 30m cache-write (1.25x) / $40.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $16.00 / $0.80 / $20.00 / $60.00. Text and image input. Efforts low|medium|high|xhigh|max, as documented for the GPT-6.2 family (verified live on gpt-6.2-sol). Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 57.05,
+        "tokens_per_task": {
+          "input": 8150,
+          "cache_read": 1336221,
+          "cache_write": 49141,
+          "output": 13165
+        },
+        "effort": "medium",
+        "variant": "gpt-6-2-astra-medium"
+      }
+    },
+    "gpt-6.3-astra": {
+      "display_name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "hoster": "openai",
+      "location": "global",
+      "status": "active",
+      "route": {
+        "backend": "openai",
+        "upstream_model": "gpt-6.3-astra",
+        "region": "global"
+      },
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision",
+        "multimodal"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "OpenAI's most capable model for the hardest reasoning, coding, research and document work, with 1M context. Created by OpenAI."
+      },
+      "purpose": {
+        "text": "Most capable model for the hardest end-to-end reasoning, coding, and research work.",
+        "tier": 3,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "tags": [
+        "quality"
+      ],
+      "sort": 259,
+      "input_cents_per_mtok": 800,
+      "cache_write_cents_per_mtok": 1000,
+      "cached_cents_per_mtok": 40,
+      "output_cents_per_mtok": 4000,
+      "input_cents_per_mtok_above_200k": 1600,
+      "cache_write_cents_per_mtok_above_200k": 2000,
+      "cached_cents_per_mtok_above_200k": 80,
+      "output_cents_per_mtok_above_200k": 6000,
+      "tier_threshold_tokens": 272000,
+      "manual_only": true,
+      "manual_only_reason": "OpenAI GPT-6.3 family; maintained manually from developers.openai.com/api/docs/pricing.",
+      "notes": "Added 2026-12-16 for the model released 2026-12-11; GPT-6.3 ships as Astra only (no 6.3 Sol, Terra or Luna). Read from the OpenAI Standard-tier table (developers.openai.com/api/docs/pricing) and the model page: <=272K input tokens $8.00 input / $0.40 cached (0.05x) / $10.00 30m cache-write (1.25x) / $40.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $16.00 / $0.80 / $20.00 / $60.00. Text, image and audio input; 1,050,000 context (922,000 max input), 128,000 max output. Efforts verified live against /v1/responses 2026-12-16: low, medium, high, xhigh and max return 200; none and minimal return 400 ('Supported values are: low, medium, high, xhigh, and max'). The 'persistent reasoning' beta is not an effort and is not offered. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 57.24,
+        "tokens_per_task": {
+          "input": 8150,
+          "cache_read": 683397,
+          "cache_write": 35745,
+          "output": 7939
+        },
+        "effort": "medium",
+        "variant": "gpt-6-3-astra-medium"
+      }
     },
     "gpt-6.1-terra": {
       "display_name": "GPT-6.1 Terra",
@@ -593,14 +758,26 @@
       "tier_threshold_tokens": 272000,
       "manual_only": true,
       "manual_only_reason": "OpenAI GPT-6.1 family; maintained manually from developers.openai.com/api/docs/pricing.",
-      "notes": "Added 2026-11-11 for the model released 2026-10-13 (successor to gpt-5.6-terra at half its price). Read from the OpenAI Standard-tier table: <=272K input tokens $1.00 input / $0.05 cached (0.05x) / $1.25 30m cache-write (1.25x) / $5.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $2.00 / $0.10 / $2.50 / $7.50. Efforts low..max verified live against /v1/responses 2026-11-11. Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for the model released 2026-10-13 (successor to gpt-5.6-terra at half its price). Read from the OpenAI Standard-tier table: <=272K input tokens $1.00 input / $0.05 cached (0.05x) / $1.25 30m cache-write (1.25x) / $5.00 output; >272K input tokens (strict >, tier_threshold_tokens 272000, full request repriced) $2.00 / $0.10 / $2.50 / $7.50. Efforts low..max verified live against /v1/responses 2026-11-11. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 38.11,
+        "tokens_per_task": {
+          "input": 8150,
+          "cache_read": 1029772,
+          "cache_write": 43831,
+          "output": 10875
+        },
+        "effort": "medium",
+        "variant": "gpt-6-1-terra-medium"
+      }
     },
     "claude-haiku-4-5": {
       "display_name": "Haiku 4.5",
       "provider": "anthropic",
       "hoster": "google-vertex",
       "location": "global",
-      "status": "active",
+      "status": "retired",
+      "replaced_by": "claude-haiku-5-5-global",
       "aliases": [
         "haiku-4-5"
       ],
@@ -637,23 +814,19 @@
           "content_creation"
         ]
       },
-      "policy": {
-        "seed_default": true,
-        "free_plan": true
-      },
       "sort": 120,
       "input_cents_per_mtok": 100,
       "cache_write_cents_per_mtok": 125,
       "cached_cents_per_mtok": 10,
       "output_cents_per_mtok": 500,
-      "notes": "Routed to Vertex 'global' (CLAUDE_MODEL_LOCATIONS pin). input=base 1x; cache_write=5m cache-write; cached=cache-hit.",
+      "notes": "Routed to Vertex 'global' (CLAUDE_MODEL_LOCATIONS pin). input=base 1x; cache_write=5m cache-write; cached=cache-hit. RETIRED 2026-12-16, replaced_by claude-haiku-5-5-global: Vertex sets a discontinuation date of 2027-02-28 for Haiku 4.5 (model page), and Haiku 5.5 global lists at a tenth of its price. Its policy (seed_default, Free plan) moved to claude-haiku-5-5-global, which is on the same global endpoint.",
       "benchmark": {
-        "intelligence_index": 16.88,
+        "intelligence_index": 7.43,
         "tokens_per_task": {
-          "input": 13468,
-          "cache_read": 360269,
-          "cache_write": 107923,
-          "output": 18485
+          "input": 3838,
+          "cache_read": 1394215,
+          "cache_write": 209781,
+          "output": 25258
         },
         "variant": "claude-4-5-haiku-reasoning"
       }
@@ -718,12 +891,12 @@
       "manual_only_reason": "EU-priced entry (routed to the 'eu' multi-region default); a scraper reading the global pricing page would wrongly overwrite with global rates.",
       "notes": "Added 2026-10-14 for the model released on Vertex 2026-10-07 (app model id 'haiku-5-5', 1M context, 128K max output). Read from the Vertex EU Multi-Region Anthropic table, exactly 1.10x the -global twin: prompt up to 100K input tokens 0.11 input / 0.1375 5m cache-write / 0.011 cache hit / 0.55 output, prompt above 100K 0.55 / 0.6875 / 0.055 / 2.75. The long-context tier starts at 100K, not 200K, hence tier_threshold_tokens 100000; the table reads '=< 100K' and '> 100K', so the boundary is strict > and tier_boundary_inclusive is absent. Above the threshold the whole request (input, cache and output) bills at the long rates, which is how the app applies the tier. MUCH CHEAPER THAN HAIKU 4.5 (1.00/1.25/0.10/5.00), so nothing is inherited from that row. Not representable and not incurred by the app, which caches with the 5m TTL only and sends no batch requests: 1h cache-write (0.22, 1.10 above 100K) and the batch rates (input 0.055 / output 0.275 / cache hit 0.0055 / 5m batch cache-write 0.06875 / 1h batch cache-write 0.11). input=base 1x; cache_write=5m cache-write; cached=cache-hit. The app routes the unsuffixed wire id to the Vertex 'eu' multi-region through VERTEX_CLAUDE_LOCATION. Not default: true in the app.",
       "benchmark": {
-        "intelligence_index": 34.46,
+        "intelligence_index": 24.6,
         "tokens_per_task": {
-          "input": 25661,
-          "cache_read": 1902092,
-          "cache_write": 72300,
-          "output": 32813
+          "input": 12603,
+          "cache_read": 4725763,
+          "cache_write": 139602,
+          "output": 53335
         },
         "effort": "medium",
         "variant": "claude-haiku-5-5-medium"
@@ -775,6 +948,10 @@
           "content_creation"
         ]
       },
+      "policy": {
+        "seed_default": true,
+        "free_plan": true
+      },
       "sort": 126,
       "input_cents_per_mtok": 10,
       "cache_write_cents_per_mtok": 12.5,
@@ -787,14 +964,14 @@
       "tier_threshold_tokens": 100000,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; no public pricing page to scrape.",
-      "notes": "Added 2026-10-14 for the model released on Vertex 2026-10-07. Global endpoint (suffix override; app model id 'haiku-5-5-global'). Read from the Vertex Global Anthropic table: prompt up to 100K input tokens 0.10 input / 0.125 5m cache-write / 0.01 cache hit / 0.50 output, prompt above 100K 0.50 / 0.625 / 0.05 / 2.50. Long-context tier at 100K (tier_threshold_tokens 100000), strict >, whole request repriced; see claude-haiku-5-5. Not representable and not incurred by the app: 1h cache-write (0.20, 1.00 above 100K) and the batch rates (input 0.05 / output 0.25 / cache hit 0.005 / 5m batch cache-write 0.0625 / 1h batch cache-write 0.10). input=base 1x; cache_write=5m cache-write; cached=cache-hit. Not default: true in the app.",
+      "notes": "Added 2026-10-14 for the model released on Vertex 2026-10-07. Global endpoint (suffix override; app model id 'haiku-5-5-global'). Read from the Vertex Global Anthropic table: prompt up to 100K input tokens 0.10 input / 0.125 5m cache-write / 0.01 cache hit / 0.50 output, prompt above 100K 0.50 / 0.625 / 0.05 / 2.50. Long-context tier at 100K (tier_threshold_tokens 100000), strict >, whole request repriced; see claude-haiku-5-5. Not representable and not incurred by the app: 1h cache-write (0.20, 1.00 above 100K) and the batch rates (input 0.05 / output 0.25 / cache hit 0.005 / 5m batch cache-write 0.0625 / 1h batch cache-write 0.10). input=base 1x; cache_write=5m cache-write; cached=cache-hit. Not default: true in the app. seed_default and Free plan since 2026-12-16, taken over from the retired claude-haiku-4-5 row.",
       "benchmark": {
-        "intelligence_index": 34.46,
+        "intelligence_index": 24.6,
         "tokens_per_task": {
-          "input": 25661,
-          "cache_read": 1902092,
-          "cache_write": 72300,
-          "output": 32813
+          "input": 12603,
+          "cache_read": 4725763,
+          "cache_write": 139602,
+          "output": 53335
         },
         "effort": "medium",
         "variant": "claude-haiku-5-5-medium"
@@ -854,18 +1031,7 @@
       "output_cents_per_mtok": 1100,
       "manual_only": true,
       "manual_only_reason": "EU-priced entry (routed to 'eu' multi-region default); a scraper reading the global pricing page would wrongly overwrite with global rates.",
-      "notes": "RE-VERIFIED 2026-09-07 against the Vertex EU Anthropic table: 2.20 input / 2.75 5m cache-write / 0.22 cache hit / 11.00 output — these values are CORRECT. A previous note instructed a bump to 330/412.5/33/1650 on 2026-09-01 as an intro rate ending; that date has passed and the EU table still shows 2.20/11.00, so the instruction was wrong and has been removed — do NOT re-apply it. EU = global x1.1. Routed to the Vertex 'eu' multi-region default. Flat across context length (no >200K premium). input=base 1x; cache_write=5m cache-write; cached=cache-hit. Only the 5m cache-write rate is representable: 1h cache-write (4.40) and all batch rates (input 1.10 / output 5.50) are not expressible in this format.",
-      "benchmark": {
-        "intelligence_index": 28.05,
-        "tokens_per_task": {
-          "input": 25711,
-          "cache_read": 2533862,
-          "cache_write": 67016,
-          "output": 27337
-        },
-        "effort": "medium",
-        "variant": "claude-sonnet-5-medium"
-      }
+      "notes": "RE-VERIFIED 2026-09-07 against the Vertex EU Anthropic table: 2.20 input / 2.75 5m cache-write / 0.22 cache hit / 11.00 output — these values are CORRECT. A previous note instructed a bump to 330/412.5/33/1650 on 2026-09-01 as an intro rate ending; that date has passed and the EU table still shows 2.20/11.00, so the instruction was wrong and has been removed — do NOT re-apply it. EU = global x1.1. Routed to the Vertex 'eu' multi-region default. Flat across context length (no >200K premium). input=base 1x; cache_write=5m cache-write; cached=cache-hit. Only the 5m cache-write rate is representable: 1h cache-write (4.40) and all batch rates (input 1.10 / output 5.50) are not expressible in this format."
     },
     "claude-sonnet-5-global": {
       "display_name": "Sonnet 5",
@@ -918,18 +1084,7 @@
       "output_cents_per_mtok": 1000,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; no public pricing page to scrape",
-      "notes": "RE-VERIFIED 2026-09-07 against the Vertex Global Anthropic table: 2.00 input / 2.50 5m cache-write / 0.20 cache hit / 10.00 output — these values are CORRECT. A previous note instructed a bump to 300/375/30/1500 on 2026-09-01; that date has passed and the Global table still shows 2.00/10.00, so the instruction was wrong and has been removed — do NOT re-apply it. Global endpoint via the '-global' suffix override. Flat across context length. input=base 1x; cache_write=5m cache-write; cached=cache-hit. 1h cache-write (4.00) and batch rates (1.00/5.00) are not representable.",
-      "benchmark": {
-        "intelligence_index": 28.05,
-        "tokens_per_task": {
-          "input": 25711,
-          "cache_read": 2533862,
-          "cache_write": 67016,
-          "output": 27337
-        },
-        "effort": "medium",
-        "variant": "claude-sonnet-5-medium"
-      }
+      "notes": "RE-VERIFIED 2026-09-07 against the Vertex Global Anthropic table: 2.00 input / 2.50 5m cache-write / 0.20 cache hit / 10.00 output — these values are CORRECT. A previous note instructed a bump to 300/375/30/1500 on 2026-09-01; that date has passed and the Global table still shows 2.00/10.00, so the instruction was wrong and has been removed — do NOT re-apply it. Global endpoint via the '-global' suffix override. Flat across context length. input=base 1x; cache_write=5m cache-write; cached=cache-hit. 1h cache-write (4.00) and batch rates (1.00/5.00) are not representable."
     },
     "claude-sonnet-5-5": {
       "display_name": "Sonnet 5.5",
@@ -987,12 +1142,12 @@
       "manual_only_reason": "EU-priced entry (routed to the 'eu' multi-region default); a scraper reading the global pricing page would wrongly overwrite with global rates.",
       "notes": "Added 2026-10-14 (app model id 'sonnet-5-5', 1M context, 128K max output). Read from the Vertex EU Multi-Region Anthropic table, exactly 1.10x the -global twin: 2.20 input / 2.75 5m cache-write / 0.11 cache hit / 11.00 output. The cache hit is HALF of Sonnet 5's EU 0.22, so nothing is inherited from that row. Flat across context length: the table prices both context columns identically, so no tier fields. Not representable and not incurred by the app, which caches with the 5m TTL only and sends no batch requests: 1h cache-write (4.40) and the batch rates (input 1.10 / output 5.50 / cache hit 0.055 / 5m batch cache-write 1.375 / 1h batch cache-write 2.20). input=base 1x; cache_write=5m cache-write; cached=cache-hit. The app routes the unsuffixed wire id to the Vertex 'eu' multi-region through VERTEX_CLAUDE_LOCATION. Not default: true in the app.",
       "benchmark": {
-        "intelligence_index": 40.84,
+        "intelligence_index": 30.87,
         "tokens_per_task": {
-          "input": 25668,
-          "cache_read": 1061439,
-          "cache_write": 46563,
-          "output": 20938
+          "input": 8921,
+          "cache_read": 2502155,
+          "cache_write": 82056,
+          "output": 30746
         },
         "effort": "medium",
         "variant": "claude-sonnet-5-5-medium"
@@ -1054,12 +1209,12 @@
       "manual_only_reason": "Vertex AI global-region alias; no public pricing page to scrape.",
       "notes": "Added 2026-10-14. Global endpoint (suffix override; app model id 'sonnet-5-5-global'). Read from the Vertex Global Anthropic table: 2.00 input / 2.50 5m cache-write / 0.10 cache hit / 10.00 output, half of Sonnet 5's 0.20 cache hit. Flat across context length, so no tier fields. 1h cache-write (4.00) and the batch rates (input 1.00 / output 5.00 / cache hit 0.05 / 5m batch cache-write 1.25 / 1h batch cache-write 2.00) are not representable in this format and not incurred by the app. input=base 1x; cache_write=5m cache-write; cached=cache-hit. Not default: true in the app.",
       "benchmark": {
-        "intelligence_index": 40.84,
+        "intelligence_index": 30.87,
         "tokens_per_task": {
-          "input": 25668,
-          "cache_read": 1061439,
-          "cache_write": 46563,
-          "output": 20938
+          "input": 8921,
+          "cache_read": 2502155,
+          "cache_write": 82056,
+          "output": 30746
         },
         "effort": "medium",
         "variant": "claude-sonnet-5-5-medium"
@@ -1118,18 +1273,7 @@
       "output_cents_per_mtok": 2750,
       "manual_only": true,
       "manual_only_reason": "EU-priced entry (routed to 'eu' multi-region default); a scraper reading the global pricing page would wrongly overwrite with global rates.",
-      "notes": "Added 2026-07-27 (app model id 'opus-5', 1M context). EU rate 5.50/6.875/0.55/27.50 (global x1.1). Flat across context length — >200K bills the same as <=200K, so no tier fields. Only the 5m cache-write rate is representable: 1h cache-write (11.00) and all batch rates (input 2.75 / output 13.75 / cache hit 0.275) are NOT in this format. input=base 1x; cache_write=5m cache-write; cached=cache-hit.",
-      "benchmark": {
-        "intelligence_index": 44.83,
-        "tokens_per_task": {
-          "input": 25781,
-          "cache_read": 2017451,
-          "cache_write": 52386,
-          "output": 28977
-        },
-        "effort": "medium",
-        "variant": "claude-opus-5-medium"
-      }
+      "notes": "Added 2026-07-27 (app model id 'opus-5', 1M context). EU rate 5.50/6.875/0.55/27.50 (global x1.1). Flat across context length — >200K bills the same as <=200K, so no tier fields. Only the 5m cache-write rate is representable: 1h cache-write (11.00) and all batch rates (input 2.75 / output 13.75 / cache hit 0.275) are NOT in this format. input=base 1x; cache_write=5m cache-write; cached=cache-hit."
     },
     "claude-opus-5-global": {
       "display_name": "Opus 5",
@@ -1184,18 +1328,7 @@
       "output_cents_per_mtok": 2500,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; no public pricing page to scrape",
-      "notes": "Global endpoint (suffix override; app model id 'opus-5-global'). Added 2026-07-27. Flat across context length (no >200K premium). 1h cache-write (10.00) and batch rates (2.50/12.50/0.25) are not representable in this format. input=base 1x; cache_write=5m cache-write; cached=cache-hit.",
-      "benchmark": {
-        "intelligence_index": 44.83,
-        "tokens_per_task": {
-          "input": 25781,
-          "cache_read": 2017451,
-          "cache_write": 52386,
-          "output": 28977
-        },
-        "effort": "medium",
-        "variant": "claude-opus-5-medium"
-      }
+      "notes": "Global endpoint (suffix override; app model id 'opus-5-global'). Added 2026-07-27. Flat across context length (no >200K premium). 1h cache-write (10.00) and batch rates (2.50/12.50/0.25) are not representable in this format. input=base 1x; cache_write=5m cache-write; cached=cache-hit."
     },
     "claude-opus-5-5": {
       "display_name": "Opus 5.5",
@@ -1253,12 +1386,12 @@
       "manual_only_reason": "EU-priced entry (routed to the 'eu' multi-region default); a scraper reading the global pricing page would wrongly overwrite with global rates.",
       "notes": "Added 2026-09-23 for the model released on Vertex 2026-09-22 (app model id 'opus-5-5', 1M context, 128K max output). EU rate 4.40/5.50/0.22/22.00, exactly 1.10x the -global twin, the same premium Opus 5 carries. CHEAPER THAN OPUS 5, which is unusual for a version bump and is the reason this row is entered from the published table rather than inherited: Opus 5 EU is 5.50/6.875/0.55/27.50, so do not copy the older row's numbers forward. Flat across context length — the published table prices >200K identically to <=200K, so no tier fields. Only the 5m cache-write rate is representable: 1h cache-write (8.80) and all batch rates (input 2.20 / output 11.00 / cache hit 0.11 / 5m batch cache-write 2.75 / 1h batch cache-write 4.40) are NOT in this format. input=base 1x; cache_write=5m cache-write; cached=cache-hit. The app routes the unsuffixed wire id to the Vertex 'eu' multi-region through VERTEX_CLAUDE_LOCATION (resolveAnthropicLocation), which is what this row prices. Not default: true in the app, so it bills only once an admin enables it.",
       "benchmark": {
-        "intelligence_index": 51.24,
+        "intelligence_index": 48.26,
         "tokens_per_task": {
-          "input": 25712,
-          "cache_read": 2047706,
-          "cache_write": 61743,
-          "output": 25745
+          "input": 8922,
+          "cache_read": 4999386,
+          "cache_write": 107821,
+          "output": 43817
         },
         "effort": "medium",
         "variant": "claude-opus-5-5-medium"
@@ -1320,12 +1453,12 @@
       "manual_only_reason": "Vertex AI global-region alias; no public pricing page to scrape.",
       "notes": "Added 2026-09-23 for the model released on Vertex 2026-09-22. Global endpoint (suffix override; app model id 'opus-5-5-global'). Rate 4.00/5.00/0.20/20.00 read from the published global table. CHEAPER THAN OPUS 5 GLOBAL (5.00/6.25/0.50/25.00) — a version bump that lowers the price, so nothing here is inherited from the older row. Flat across context length (>200K bills the same as <=200K), so no tier fields. 1h cache-write (8.00) and batch rates (input 2.50 / output 12.50 / cache hit 0.10 / 5m batch cache-write 2.50 / 1h batch cache-write 4.00) are not representable in this format. input=base 1x; cache_write=5m cache-write; cached=cache-hit. Not default: true in the app.",
       "benchmark": {
-        "intelligence_index": 51.24,
+        "intelligence_index": 48.26,
         "tokens_per_task": {
-          "input": 25712,
-          "cache_read": 2047706,
-          "cache_write": 61743,
-          "output": 25745
+          "input": 8922,
+          "cache_read": 4999386,
+          "cache_write": 107821,
+          "output": 43817
         },
         "effort": "medium",
         "variant": "claude-opus-5-5-medium"
@@ -1389,7 +1522,18 @@
       "output_cents_per_mtok": 4400,
       "manual_only": true,
       "manual_only_reason": "EU-priced entry (routed to the 'eu' multi-region default); a scraper reading the global pricing page would wrongly overwrite with global rates.",
-      "notes": "Added 2026-11-11 for the model released 2026-11-09 (1M context, 128K max output). Read from the Vertex EU Multi-Region Anthropic Partner table, 1.10x the -global twin: $8.80 input / $11.00 5m cache-write (1.25x) / $0.22 cache hit (0.025x base input — a 97.5% cache read discount) / $44.00 output. Flat across the full 1M context window (no >200K tier). Adaptive thinking is always on (off: unsupported). Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for the model released 2026-11-09 (1M context, 128K max output). Read from the Vertex EU Multi-Region Anthropic Partner table, 1.10x the -global twin: $8.80 input / $11.00 5m cache-write (1.25x) / $0.22 cache hit (0.025x base input — a 97.5% cache read discount) / $44.00 output. Flat across the full 1M context window (no >200K tier). Adaptive thinking is always on (off: unsupported). Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 56.32,
+        "tokens_per_task": {
+          "input": 8968,
+          "cache_read": 4143534,
+          "cache_write": 116707,
+          "output": 43131
+        },
+        "effort": "medium",
+        "variant": "claude-fable-5-2-medium"
+      }
     },
     "claude-fable-5-2-global": {
       "display_name": "Fable 5.2",
@@ -1449,7 +1593,18 @@
       "output_cents_per_mtok": 4000,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; no public pricing page to scrape.",
-      "notes": "Added 2026-11-11 for the model released 2026-11-09. Global endpoint: $8.00 input / $10.00 5m cache-write (1.25x) / $0.20 cache hit (0.025x) / $40.00 output, flat across the full 1M context window. Adaptive thinking is always on (off: unsupported). Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for the model released 2026-11-09. Global endpoint: $8.00 input / $10.00 5m cache-write (1.25x) / $0.20 cache hit (0.025x) / $40.00 output, flat across the full 1M context window. Adaptive thinking is always on (off: unsupported). Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 56.32,
+        "tokens_per_task": {
+          "input": 8968,
+          "cache_read": 4143534,
+          "cache_write": 116707,
+          "output": 43131
+        },
+        "effort": "medium",
+        "variant": "claude-fable-5-2-medium"
+      }
     },
     "mistral-small-latest": {
       "display_name": "Mistral Small 4",
@@ -1534,14 +1689,14 @@
       "input_cents_per_mtok": 150,
       "cached_cents_per_mtok": 0,
       "output_cents_per_mtok": 750,
-      "notes": "Mistral Medium 3.5. See '-latest' alias warning on mistral-small-latest.",
+      "notes": "Mistral Medium 3.5. See '-latest' alias warning on mistral-small-latest. ACTION REQUIRED 2027-04-30: Mistral retires Medium 3.5 (deprecated 2026-10-31) and names Mistral Large 4 as the replacement; retire this row with replaced_by mistral-large-4 before then.",
       "benchmark": {
-        "intelligence_index": 14.19,
+        "intelligence_index": 4.65,
         "tokens_per_task": {
-          "input": 10806,
-          "cache_read": 787359,
-          "cache_write": 114723,
-          "output": 26086
+          "input": 2822,
+          "cache_read": 3112621,
+          "cache_write": 181001,
+          "output": 39528
         },
         "effort": "high",
         "variant": "mistral-medium-3-5"
@@ -1552,7 +1707,8 @@
       "provider": "mistral",
       "hoster": "mistral",
       "location": "europe",
-      "status": "active",
+      "status": "retired",
+      "replaced_by": "mistral-large-4",
       "aliases": [
         "mistral-large"
       ],
@@ -1579,24 +1735,11 @@
           "data_analysis"
         ]
       },
-      "policy": {
-        "seed_default": true
-      },
       "sort": 100,
-      "input_cents_per_mtok": 50,
-      "cached_cents_per_mtok": 0,
-      "output_cents_per_mtok": 150,
-      "notes": "Mistral Large 3 (price DROPPED vs Large 2). See '-latest' alias warning on mistral-small-latest.",
-      "benchmark": {
-        "intelligence_index": 9.27,
-        "tokens_per_task": {
-          "input": 11098,
-          "cache_read": 162761,
-          "cache_write": 18179,
-          "output": 5566
-        },
-        "variant": "mistral-large-3"
-      }
+      "input_cents_per_mtok": 70,
+      "cached_cents_per_mtok": 7,
+      "output_cents_per_mtok": 210,
+      "notes": "Mistral Large 3 (price DROPPED vs Large 2). See '-latest' alias warning on mistral-small-latest. RETIRED 2026-12-16, replaced_by mistral-large-4: Mistral moved the -latest alias to Mistral Large 4 (GET /v1/models on api.mistral.ai and api.eu.mistral.ai, 2026-12-16: mistral-large-latest resolves to mistral-large-4, 1,048,576 context). Repriced to Large 4's 70/7/210 so an app version that still sends this id bills what Mistral charges; Large 3 itself is mistral-large-2512 now and retires 2027-04-30. seed_default moved to mistral-large-4."
     },
     "mistral-large-4": {
       "display_name": "Mistral Large 4",
@@ -1634,13 +1777,83 @@
           "data_analysis"
         ]
       },
+      "policy": {
+        "seed_default": true
+      },
       "sort": 115,
       "input_cents_per_mtok": 70,
       "cached_cents_per_mtok": 7,
       "output_cents_per_mtok": 210,
       "manual_only": true,
       "manual_only_reason": "Mistral Large 4 (v26.10); maintained manually until mistral.ts scraper adds mistral-large-4.",
-      "notes": "Added 2026-11-11 for Mistral Large 4 (v26.10, released 2026-10-29), which supersedes both Mistral Large 3 (mistral-large-2512) and Mistral Medium 3.5 (mistral-medium-2508), deprecated upstream 2026-10-31. Read from mistral.ai/pricing/api: $0.70 input / $2.10 output per 1M tokens; cached set to 0 because MistralBackend did not report cached tokens. CHANGED 2026-12-15: cached 7 ($0.07 per 1M, 10 % of input), from Mistral's price list; Mistral reports cache hits in usage.prompt_tokens_details.cached_tokens. 1M (1,048,576) context window and reasoning efforts low|medium|high verified live against api.mistral.ai 2026-11-11. Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for Mistral Large 4 (v26.10, released 2026-10-29), which supersedes both Mistral Large 3 (mistral-large-2512) and Mistral Medium 3.5 (mistral-medium-2508), deprecated upstream 2026-10-31. Read from mistral.ai/pricing/api: $0.70 input / $2.10 output per 1M tokens; cached set to 0 because MistralBackend did not report cached tokens. CHANGED 2026-12-15: cached 7 ($0.07 per 1M, 10 % of input), from Mistral's price list; Mistral reports cache hits in usage.prompt_tokens_details.cached_tokens. 1M (1,048,576) context window and reasoning efforts low|medium|high verified live against api.mistral.ai 2026-11-11. Not seed_default: orgs opt in. seed_default since 2026-12-16, taken over from the retired mistral-large-latest row.",
+      "benchmark": {
+        "intelligence_index": 23.08,
+        "tokens_per_task": {
+          "input": 6429,
+          "cache_read": 7618419,
+          "cache_write": 1080037,
+          "output": 56324
+        },
+        "effort": "medium",
+        "variant": "mistral-large-4-medium"
+      }
+    },
+    "zai-glm-5-4": {
+      "display_name": "GLM-5.4",
+      "provider": "zai",
+      "hoster": "mistral",
+      "location": "europe",
+      "status": "active",
+      "route": {
+        "backend": "mistral",
+        "upstream_model": "zai-glm-5-4",
+        "region": "eu"
+      },
+      "context_window": 1048576,
+      "max_output_tokens": 128000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "Z.ai's flagship reasoning model with agentic tool use, image input and 1M context, served on Mistral's API. EU-resident."
+      },
+      "purpose": {
+        "text": "Open-weight frontier reasoning model for agentic tool use, coding and analysis.",
+        "tier": 2,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "sort": 117,
+      "input_cents_per_mtok": 140,
+      "cached_cents_per_mtok": 14,
+      "output_cents_per_mtok": 440,
+      "manual_only": true,
+      "manual_only_reason": "Z.ai GLM-5.4 served by Mistral; maintained manually from Mistral's GLM-5.4 announcement and price list.",
+      "notes": "Added 2026-12-16 for GLM-5.4 (Z.ai, released 2026-12-02), served on Mistral's API as zai-glm-5-4 (mistral.ai/news/glm-5-4): $1.40 input / $0.14 cached / $4.40 output per 1M tokens, 1M context, 128K output, image input. Verified live against api.eu.mistral.ai 2026-12-16: an image reaches the model (prompt tokens rise against a text-only baseline), a function tool is called, and reasoning_effort accepts low, high and max only (none, medium and xhigh return 400 'supported values: low, high, max'). Priced at Mistral's list rate like the other Mistral rows; the EU host's 1.1x follows with the Mistral EU-endpoint switch. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 35.86,
+        "tokens_per_task": {
+          "input": 7628,
+          "cache_read": 10726421,
+          "cache_write": 182010,
+          "output": 56242
+        },
+        "effort": "high",
+        "variant": "glm-5-4-high"
+      }
     },
     "mistral-euaiact-finetuned": {
       "display_name": "Mistral EU AI Act Fine-tuned",
@@ -1703,12 +1916,12 @@
       "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI.",
       "notes": "Added 2026-10-30. oneAI Standard under its own id, served by DeepSeek V4.1 Flash on weber.cloud; until then the included model was the gemini-3.5-flash-lite row. Priced like the deepseek-v4.1-flash row, which it routes to: keep the two in step. No vision: images go nowhere on the Free plan until a vision model is added to it.",
       "benchmark": {
-        "intelligence_index": 39.46,
+        "intelligence_index": 40.64,
         "tokens_per_task": {
-          "input": 12906,
-          "cache_read": 9737240,
-          "cache_write": 322138,
-          "output": 88574
+          "input": 3844,
+          "cache_read": 41836353,
+          "cache_write": 1186092,
+          "output": 207899
         },
         "effort": "max",
         "variant": "deepseek-v4-1-flash"
@@ -1758,12 +1971,12 @@
       "output_cents_per_mtok": 275,
       "notes": "Added 2026-07-23. CORRECTED 2026-08-21 (was 30/3/250): the old value was the GLOBAL rate, justified by forced-global routing. That justification is void — GLOBAL_ONLY_GEMINI_MODELS was deleted from llm/backends/google/index.ts and this wire id now resolves to the `eu` multi-region via EU_MULTIREGION_GEMINI_MODELS (verified live against oneai-vertex-prod 2026-08-11), which is a NON-GLOBAL endpoint, so the +10% uplift applies. Vertex table 2026-08-21: global 30/3/250, non-global 33/3.3/275 — the value the superseded note told readers not to 'correct' to. Do not revert without re-checking the routing set. No introductory window on this model. Flat across context length (no >200K premium).",
       "benchmark": {
-        "intelligence_index": 22.17,
+        "intelligence_index": 11.66,
         "tokens_per_task": {
-          "input": 14735,
-          "cache_read": 702980,
-          "cache_write": 180834,
-          "output": 17507
+          "input": 4428,
+          "cache_read": 2640203,
+          "cache_write": 1788719,
+          "output": 30301
         },
         "effort": "high",
         "variant": "gemini-3-5-flash-lite"
@@ -1815,12 +2028,12 @@
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price (no non-global uplift); no public pricing page to scrape",
       "notes": "Added 2026-08-21. Global-endpoint rate, no uplift (Vertex table 2026-08-21). Was MISSING from this registry while selectable in the model picker (src/api/util/models.ts), so every request on this wire id billed 0 EUR: getModelPrice does an exact-key lookup with no suffix stripping, so a missing -global key never falls back to its EU twin. No introductory window on this model. Flat across context length (no >200K premium).",
       "benchmark": {
-        "intelligence_index": 22.17,
+        "intelligence_index": 11.66,
         "tokens_per_task": {
-          "input": 14735,
-          "cache_read": 702980,
-          "cache_write": 180834,
-          "output": 17507
+          "input": 4428,
+          "cache_read": 2640203,
+          "cache_write": 1788719,
+          "output": 30301
         },
         "effort": "high",
         "variant": "gemini-3-5-flash-lite"
@@ -1869,18 +2082,7 @@
       "input_cents_per_mtok": 82.5,
       "cached_cents_per_mtok": 8.25,
       "output_cents_per_mtok": 412.5,
-      "notes": "Added 2026-07-23. CORRECTED 2026-08-21 (was 150/15/750, ~1.8x OVER-billing on a default: true model): the old value was wrong on two independent counts. (1) INTRODUCTORY pricing runs through 2026-12-31; 150/15/750 is the post-intro rate that starts 2027-01-01. (2) It was the global column, justified by forced-global routing, but GLOBAL_ONLY_GEMINI_MODELS was deleted and this wire id now resolves to the `eu` multi-region via EU_MULTIREGION_GEMINI_MODELS (verified 2026-08-11), a NON-GLOBAL endpoint, so the +10% uplift applies. The Vertex table 2026-08-21 does split this model global/non-global, superseding the old note's claim that it does not. Intro global 75/7.5/375, intro non-global 82.5/8.25/412.5 — i.e. 3.6 Flash and 3.7 Flash cost the same today. EXPIRES 2026-12-31: on 2027-01-01 this becomes 165/16.5/825. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters the Regional SKUs at EUR 1.41603 input / 0.141603 cached / 7.08015 output per 1M ('Default' consumption model, no savings plan) — the standard USD 165/16.5/825 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost, and half of 1.65 is exactly 0.825. Do NOT 'correct' this upward to the metered rate before the promotion ends. ACTION REQUIRED 2027-01-01: the credit expires with the promotion, so cost becomes the full metered rate and this row MUST become 165/16.5/825. RETIRED 2026-11-19: Google retires gemini-3.6-flash on Vertex on 2026-11-19 (Model versions and lifecycle page; named replacement gemini-3.8-flash). Stored references resolve to replaced_by; prices kept for older app versions.",
-      "benchmark": {
-        "intelligence_index": 33.98,
-        "tokens_per_task": {
-          "input": 14804,
-          "cache_read": 2982238,
-          "cache_write": 419180,
-          "output": 41606
-        },
-        "effort": "high",
-        "variant": "gemini-3-6-flash"
-      }
+      "notes": "Added 2026-07-23. CORRECTED 2026-08-21 (was 150/15/750, ~1.8x OVER-billing on a default: true model): the old value was wrong on two independent counts. (1) INTRODUCTORY pricing runs through 2026-12-31; 150/15/750 is the post-intro rate that starts 2027-01-01. (2) It was the global column, justified by forced-global routing, but GLOBAL_ONLY_GEMINI_MODELS was deleted and this wire id now resolves to the `eu` multi-region via EU_MULTIREGION_GEMINI_MODELS (verified 2026-08-11), a NON-GLOBAL endpoint, so the +10% uplift applies. The Vertex table 2026-08-21 does split this model global/non-global, superseding the old note's claim that it does not. Intro global 75/7.5/375, intro non-global 82.5/8.25/412.5 — i.e. 3.6 Flash and 3.7 Flash cost the same today. EXPIRES 2026-12-31: on 2027-01-01 this becomes 165/16.5/825. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters the Regional SKUs at EUR 1.41603 input / 0.141603 cached / 7.08015 output per 1M ('Default' consumption model, no savings plan) — the standard USD 165/16.5/825 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost, and half of 1.65 is exactly 0.825. Do NOT 'correct' this upward to the metered rate before the promotion ends. ACTION REQUIRED 2027-01-01: the credit expires with the promotion, so cost becomes the full metered rate and this row MUST become 165/16.5/825. RETIRED 2026-11-19: Google retires gemini-3.6-flash on Vertex on 2026-11-19 (Model versions and lifecycle page; named replacement gemini-3.8-flash). Stored references resolve to replaced_by; prices kept for older app versions."
     },
     "gemini-3.6-flash-global": {
       "display_name": "Gemini 3.6 Flash",
@@ -1927,25 +2129,15 @@
       "output_cents_per_mtok": 375,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price (no non-global uplift); no public pricing page to scrape",
-      "notes": "Added 2026-08-21. INTRODUCTORY global rate (Vertex table 2026-08-21), EXPIRES 2026-12-31: on 2027-01-01 this becomes 150/15/750. Was MISSING from this registry while selectable in the model picker, so every request on this wire id billed 0 EUR (exact-key lookup, no suffix stripping). Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters the Global SKUs at EUR 1.2873 input / 0.12873 cached / 6.4365 output per 1M ('Default' consumption model) — the standard USD 150/15/750 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 150/15/750. RETIRED 2026-11-19: Google retires gemini-3.6-flash on Vertex on 2026-11-19 (Model versions and lifecycle page; named replacement gemini-3.8-flash). Stored references resolve to replaced_by; prices kept for older app versions.",
-      "benchmark": {
-        "intelligence_index": 33.98,
-        "tokens_per_task": {
-          "input": 14804,
-          "cache_read": 2982238,
-          "cache_write": 419180,
-          "output": 41606
-        },
-        "effort": "high",
-        "variant": "gemini-3-6-flash"
-      }
+      "notes": "Added 2026-08-21. INTRODUCTORY global rate (Vertex table 2026-08-21), EXPIRES 2026-12-31: on 2027-01-01 this becomes 150/15/750. Was MISSING from this registry while selectable in the model picker, so every request on this wire id billed 0 EUR (exact-key lookup, no suffix stripping). Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters the Global SKUs at EUR 1.2873 input / 0.12873 cached / 6.4365 output per 1M ('Default' consumption model) — the standard USD 150/15/750 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 150/15/750. RETIRED 2026-11-19: Google retires gemini-3.6-flash on Vertex on 2026-11-19 (Model versions and lifecycle page; named replacement gemini-3.8-flash). Stored references resolve to replaced_by; prices kept for older app versions."
     },
     "gemini-3.7-flash": {
       "display_name": "Gemini 3.7 Flash",
       "provider": "google",
       "hoster": "google-vertex",
       "location": "europe",
-      "status": "active",
+      "status": "retired",
+      "replaced_by": "gemini-4-hydrogen",
       "route": {
         "backend": "google",
         "upstream_model": "gemini-3.7-flash",
@@ -1969,33 +2161,19 @@
       "description": {
         "en": "Google's workhorse model for multi-step planning and tool use, with strong coding and document performance. EU-resident."
       },
-      "policy": {
-        "seed_default": true,
-        "uno": "default"
-      },
       "sort": 50,
       "input_cents_per_mtok": 82.5,
       "cached_cents_per_mtok": 8.25,
       "output_cents_per_mtok": 412.5,
-      "notes": "Added 2026-08-19. INTRODUCTORY pricing, EXPIRES 2026-12-31: on 2027-01-01 Google doubles the base, making this 165/16.5/825. Base (global) intro rate is 75/7.5/375; this entry carries the +10% non-global uplift, which applies because the wire id resolves to the `eu` multi-region — routing confirmed live 2026-08-19 against oneai-vertex-prod: 200 on `eu`, 404 in europe-west4, so EU_MULTIREGION_GEMINI_MODELS. Prices re-verified against the Vertex table 2026-08-21. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters the Regional SKUs at EUR 1.41603 input / 0.141603 cached / 7.08015 output per 1M ('Default' consumption model, no savings plan) — the standard USD 165/16.5/825 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 165/16.5/825.",
-      "benchmark": {
-        "intelligence_index": 39.06,
-        "tokens_per_task": {
-          "input": 14808,
-          "cache_read": 3814032,
-          "cache_write": 545635,
-          "output": 58387
-        },
-        "effort": "high",
-        "variant": "gemini-3-7-flash"
-      }
+      "notes": "Added 2026-08-19. INTRODUCTORY pricing, EXPIRES 2026-12-31: on 2027-01-01 Google doubles the base, making this 165/16.5/825. Base (global) intro rate is 75/7.5/375; this entry carries the +10% non-global uplift, which applies because the wire id resolves to the `eu` multi-region — routing confirmed live 2026-08-19 against oneai-vertex-prod: 200 on `eu`, 404 in europe-west4, so EU_MULTIREGION_GEMINI_MODELS. Prices re-verified against the Vertex table 2026-08-21. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters the Regional SKUs at EUR 1.41603 input / 0.141603 cached / 7.08015 output per 1M ('Default' consumption model, no savings plan) — the standard USD 165/16.5/825 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 165/16.5/825. RETIRED 2026-12-16, replaced_by gemini-4-hydrogen: Google retires gemini-3.7-flash on 2027-01-28 and names gemini-4-hydrogen as the replacement (Vertex model versions and lifecycle page, updated 2026-12-15). From 2027-01-01 this model would cost what Hydrogen costs, so it is retired now rather than on the deadline. Its policy (seed_default, Uno default) moved to gemini-4-hydrogen."
     },
     "gemini-3.7-flash-global": {
       "display_name": "Gemini 3.7 Flash",
       "provider": "google",
       "hoster": "google-vertex",
       "location": "global",
-      "status": "active",
+      "status": "retired",
+      "replaced_by": "gemini-4-hydrogen-global",
       "route": {
         "backend": "google",
         "upstream_model": "gemini-3.7-flash",
@@ -2025,18 +2203,7 @@
       "output_cents_per_mtok": 375,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price (no non-global uplift); no public pricing page to scrape",
-      "notes": "Added 2026-08-19. INTRODUCTORY global rate, EXPIRES 2026-12-31: on 2027-01-01 this becomes 150/15/750. Prices re-verified against the Vertex table 2026-08-21. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters Gemini 3.7 Flash Global Text Input at EUR 1.2873 and Text Output at EUR 6.4365 per 1M ('Default' consumption model) — the standard USD 150/750 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The export carries no Global caching SKU for 3.7, so the cached rate follows the family pattern (10% of input). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 150/15/750.",
-      "benchmark": {
-        "intelligence_index": 39.06,
-        "tokens_per_task": {
-          "input": 14808,
-          "cache_read": 3814032,
-          "cache_write": 545635,
-          "output": 58387
-        },
-        "effort": "high",
-        "variant": "gemini-3-7-flash"
-      }
+      "notes": "Added 2026-08-19. INTRODUCTORY global rate, EXPIRES 2026-12-31: on 2027-01-01 this becomes 150/15/750. Prices re-verified against the Vertex table 2026-08-21. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. Google meters Gemini 3.7 Flash Global Text Input at EUR 1.2873 and Text Output at EUR 6.4365 per 1M ('Default' consumption model) — the standard USD 150/750 at the export's implied 1.16523 USD/EUR — and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The export carries no Global caching SKU for 3.7, so the cached rate follows the family pattern (10% of input). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 150/15/750. RETIRED 2026-12-16, replaced_by gemini-4-hydrogen-global: Google retires gemini-3.7-flash on 2027-01-28 and names gemini-4-hydrogen as the replacement (Vertex model versions and lifecycle page, updated 2026-12-15). From 2027-01-01 this model would cost what Hydrogen costs, so it is retired now rather than on the deadline."
     },
     "gemini-3.8-flash": {
       "display_name": "Gemini 3.8 Flash",
@@ -2088,12 +2255,12 @@
       "manual_only_reason": "Vertex AI EU multi-region entry; no Google text scraper in repo — maintained manually. A global-rate source would wrongly overwrite the +10% non-global uplift.",
       "notes": "CORRECTED 2026-09-07 (was 165/16.5/825, 2x OVER-billing on a default: true model): the old values were the 2027 row. The Vertex page lists two dated rows per Flash model, and the 'Gemini 3.8 Flash* through December 31, 2026' table gives non-global 0.825/0.0825/4.125 — identical to 3.6 and 3.7 Flash today. INTRODUCTORY pricing, EXPIRES 2026-12-31: on 2027-01-01 this becomes 165/16.5/825. This wire id resolves to the Vertex 'eu' multi-region via EU_MULTIREGION_GEMINI_MODELS, a NON-GLOBAL endpoint, hence the +10% uplift over the 75/7.5/375 global intro rate. Added to the app on main (commit ac078ed64, 2026-09-02) but not in the live release v2026.08.25; carries default: true, so it seeds into org_base_models for every new org once released. Flat across context length — the page shows identical values in the <=200K and >200K columns, so no tier fields. MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line on the 3.6 Flash SKUs: the docs-page 'through December 31, 2026' figure is NET OF A 50% CREDIT, not Google's metered rate. Google meters at the standard rate and returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. CAVEAT SPECIFIC TO 3.8 — two Google sources, differing coverage. The DOCS pricing page DOES publish this non-global rate directly (re-confirmed 2026-09-07: 'Gemini 3.8 Flash* through December 31, 2026' Non-global $0.825 input / $0.0825 cached / $4.125 output, and the 'Starting January 1, 2027' block Non-global $1.65 / $0.165), so these values are read off a published table, not inferred. What is missing is the BILLING SKU: oneAI's Vertex SKU export lists only 'Gemini 3.8 Flash Global Text Input' (EUR 1.2873) and 'Global Text Output' (EUR 6.4365) — no Regional SKU exists yet, consistent with 3.8 not being deployed. Consequence: the rate is documented but has never appeared on an invoice line, so it is unconfirmed against actual billing. Re-check the SKU list once 3.8 ships, since this row carries default: true. ACTION REQUIRED 2027-01-01: the credit expires with the promotion and this row MUST become 165/16.5/825.",
       "benchmark": {
-        "intelligence_index": 39.77,
+        "intelligence_index": 30.08,
         "tokens_per_task": {
-          "input": 14851,
-          "cache_read": 4016438,
-          "cache_write": 561895,
-          "output": 52599
+          "input": 4426,
+          "cache_read": 9311480,
+          "cache_write": 2129305,
+          "output": 82068
         },
         "effort": "medium",
         "variant": "gemini-3-8-flash-medium"
@@ -2145,12 +2312,12 @@
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price (no non-global uplift); no public pricing page to scrape",
       "notes": "CORRECTED 2026-09-07 (was 150/15/750, 2x OVER-billing): the old values were the 2027 row. INTRODUCTORY global rate per the 'Gemini 3.8 Flash* through December 31, 2026' table (0.75/0.075/3.75), matching 3.6 and 3.7 Flash global today. EXPIRES 2026-12-31: on 2027-01-01 this becomes 150/15/750. Global endpoint via the '-global' suffix override in resolveGeminiLocation. On app main (ac078ed64) but not in live release v2026.08.25. Flat across context length (no >200K premium). MECHANISM CONFIRMED 2026-09-07 from oneAI's own Vertex SKU price list (EUR export) plus an August 2026 invoice line: this value is NET OF A 50% CREDIT, not Google's metered rate. The export lists Gemini 3.8 Flash Global Text Input at EUR 1.2873 and Global Text Output at EUR 6.4365 per 1M ('Default' consumption model) — the standard USD 150/750 at the export's implied 1.16523 USD/EUR — and Google returns roughly half as a separate 'Spending based discount' credit line (47.79% realised in August 2026). No Global caching SKU is listed for 3.8, so the cached rate follows the family pattern (10% of input). The NET figure is stored deliberately: oneAI's stated policy is to pass Public LLMs through at provider COST, documented in the OWN_MODEL_IDS docstring (src/shared/own-models.ts). BE AWARE that is a convention, not an enforced mechanism — OWN_MODEL_IDS has exactly two consumers, both in stats/usage.ts and both only bucketing dashboard rows as system-vs-user; no pricing code reads it. The policy is realised solely by the numbers typed into these rows, so nothing will stop a future edit from drifting away from cost. Do NOT 'correct' this upward before the promotion ends. ACTION REQUIRED 2027-01-01: this row MUST become 150/15/750.",
       "benchmark": {
-        "intelligence_index": 39.77,
+        "intelligence_index": 30.08,
         "tokens_per_task": {
-          "input": 14851,
-          "cache_read": 4016438,
-          "cache_write": 561895,
-          "output": 52599
+          "input": 4426,
+          "cache_read": 9311480,
+          "cache_write": 2129305,
+          "output": 82068
         },
         "effort": "medium",
         "variant": "gemini-3-8-flash-medium"
@@ -2195,13 +2362,28 @@
           "data_analysis"
         ]
       },
+      "policy": {
+        "seed_default": true,
+        "uno": "default"
+      },
       "sort": 81,
       "input_cents_per_mtok": 165,
       "cached_cents_per_mtok": 8.25,
       "output_cents_per_mtok": 825,
       "manual_only": true,
       "manual_only_reason": "Vertex AI EU multi-region entry; non-global price (+10% uplift); maintained manually",
-      "notes": "Added 2026-11-17 from the Vertex pricing page 'Gemini 4 Hydrogen' table (Non-global 1.65/0.0825/8.25 USD per Mtok), matching the Cloud Billing Catalog SKUs 'Gemini 4 Hydrogen Regional Text Input/Output - Online Predictions' (the caching SKU reads 0.082 because a per-token price is truncated to whole nanos). Served on the Vertex 'eu' multi-region (probed against oneai-vertex-prod 2026-11-17: 200). Flat across the full context window (no >200K tier). List price: no promotional credit, unlike Gemini 4 Argon and Carbon. The model page also offers thinking level XHIGH; it is left out of efforts because the app's Google backend sends HIGH for every effort above medium. ACTION REQUIRED 2027-01-12: Google starts billing Gemini 4 cache writes (2.0625 USD per Mtok). Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-17 from the Vertex pricing page 'Gemini 4 Hydrogen' table (Non-global 1.65/0.0825/8.25 USD per Mtok), matching the Cloud Billing Catalog SKUs 'Gemini 4 Hydrogen Regional Text Input/Output - Online Predictions' (the caching SKU reads 0.082 because a per-token price is truncated to whole nanos). Served on the Vertex 'eu' multi-region (probed against oneai-vertex-prod 2026-11-17: 200). Flat across the full context window (no >200K tier). List price: no promotional credit, unlike Gemini 4 Argon and Carbon. The model page also offers thinking level XHIGH; it is left out of efforts because the app's Google backend sends HIGH for every effort above medium. ACTION REQUIRED 2027-01-12: Google starts billing Gemini 4 cache writes (2.0625 USD per Mtok). Not seed_default: orgs opt in. seed_default and Uno's default since 2026-12-16, taken over from the retired gemini-3.7-flash row. Re-checked 2026-12-16: price unchanged; the 2027-01-12 cache-write rate for this row is 2.0625 USD per Mtok (1.25x input).",
+      "benchmark": {
+        "intelligence_index": 41.13,
+        "tokens_per_task": {
+          "input": 5079,
+          "cache_read": 2870572,
+          "cache_write": 186620,
+          "output": 39353
+        },
+        "effort": "medium",
+        "variant": "gemini-4-hydrogen-medium"
+      }
     },
     "gemini-4-hydrogen-global": {
       "display_name": "Gemini 4 Hydrogen",
@@ -2248,7 +2430,134 @@
       "output_cents_per_mtok": 750,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price; maintained manually",
-      "notes": "Added 2026-11-17 from the Vertex pricing page 'Gemini 4 Hydrogen' table (Global 1.50/0.075/7.50 USD per Mtok), matching the Cloud Billing Catalog SKUs 'Gemini 4 Hydrogen Global Text Input/Input Caching/Output - Online Predictions'. Served on Vertex 'global' (probed 2026-11-17: 200). Flat across the full context window (no >200K tier). List price: no promotional credit, unlike Gemini 4 Argon and Carbon. The model page also offers thinking level XHIGH; it is left out of efforts because the app's Google backend sends HIGH for every effort above medium. ACTION REQUIRED 2027-01-12: Google starts billing Gemini 4 cache writes (1.875 USD per Mtok). Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-17 from the Vertex pricing page 'Gemini 4 Hydrogen' table (Global 1.50/0.075/7.50 USD per Mtok), matching the Cloud Billing Catalog SKUs 'Gemini 4 Hydrogen Global Text Input/Input Caching/Output - Online Predictions'. Served on Vertex 'global' (probed 2026-11-17: 200). Flat across the full context window (no >200K tier). List price: no promotional credit, unlike Gemini 4 Argon and Carbon. The model page also offers thinking level XHIGH; it is left out of efforts because the app's Google backend sends HIGH for every effort above medium. ACTION REQUIRED 2027-01-12: Google starts billing Gemini 4 cache writes (1.875 USD per Mtok). Not seed_default: orgs opt in. Re-checked 2026-12-16: price unchanged; the 2027-01-12 cache-write rate for this row is 1.875 USD per Mtok (1.25x input).",
+      "benchmark": {
+        "intelligence_index": 41.13,
+        "tokens_per_task": {
+          "input": 5079,
+          "cache_read": 2870572,
+          "cache_write": 186620,
+          "output": 39353
+        },
+        "effort": "medium",
+        "variant": "gemini-4-hydrogen-medium"
+      }
+    },
+    "gemini-4-neon": {
+      "display_name": "Gemini 4 Neon",
+      "provider": "google",
+      "hoster": "google-vertex",
+      "location": "europe",
+      "status": "active",
+      "route": {
+        "backend": "google",
+        "upstream_model": "gemini-4-neon",
+        "region": "eu"
+      },
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision",
+        "multimodal"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "control": "level"
+      },
+      "description": {
+        "en": "Google's strong Gemini 4 model for complex reasoning, coding and agentic work over 1M context. EU-resident."
+      },
+      "purpose": {
+        "text": "Strong Gemini 4 model for complex reasoning, coding and agentic work at a mid-tier price.",
+        "tier": 3,
+        "great_for": [
+          "research",
+          "development",
+          "data_analysis"
+        ]
+      },
+      "sort": 84,
+      "input_cents_per_mtok": 330,
+      "cached_cents_per_mtok": 16.5,
+      "output_cents_per_mtok": 1650,
+      "manual_only": true,
+      "manual_only_reason": "Vertex AI EU multi-region entry; non-global price (+10% uplift); maintained manually",
+      "notes": "Added 2026-12-16 from the Vertex pricing page 'Gemini 4 Neon' table (Non-global 3.30/0.165/16.50 USD per Mtok). The model page lists the eu multi-region. GA 2026-11-18. Flat across the full context window (no >200K tier); list price, no promotional credit. 1,048,576 context (input and output combined), 65,536 output per response segment. Thinking by level only: LOW, MEDIUM, HIGH (default) or XHIGH; MINIMAL and thinking_budget return 400. XHIGH is left out of efforts because the app's Google backend sends HIGH for every effort above medium. Implicit caching only. ACTION REQUIRED 2027-01-12: Google starts billing Gemini 4 cache writes at 1.25x input (4.125 USD per Mtok). Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 54.91,
+        "tokens_per_task": {
+          "input": 4848,
+          "cache_read": 2690911,
+          "cache_write": 245456,
+          "output": 50000
+        },
+        "effort": "medium",
+        "variant": "gemini-4-neon-medium"
+      }
+    },
+    "gemini-4-neon-global": {
+      "display_name": "Gemini 4 Neon",
+      "provider": "google",
+      "hoster": "google-vertex",
+      "location": "global",
+      "status": "active",
+      "route": {
+        "backend": "google",
+        "upstream_model": "gemini-4-neon",
+        "region": "global"
+      },
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision",
+        "multimodal"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "control": "level"
+      },
+      "description": {
+        "en": "Google's strong Gemini 4 model for complex reasoning, coding and agentic work over 1M context. Global endpoint, no EU data residency."
+      },
+      "purpose": {
+        "text": "Strong Gemini 4 model for complex reasoning, coding and agentic work at a mid-tier price.",
+        "tier": 3,
+        "great_for": [
+          "research",
+          "development",
+          "data_analysis"
+        ]
+      },
+      "sort": 85,
+      "input_cents_per_mtok": 300,
+      "cached_cents_per_mtok": 15,
+      "output_cents_per_mtok": 1500,
+      "manual_only": true,
+      "manual_only_reason": "Vertex AI global-region alias; global-endpoint price; maintained manually",
+      "notes": "Added 2026-12-16 from the Vertex pricing page 'Gemini 4 Neon' table (Global 3.00/0.15/15.00 USD per Mtok). GA 2026-11-18. Flat across the full context window (no >200K tier); list price, no promotional credit. 1,048,576 context (input and output combined), 65,536 output per response segment. Thinking by level only: LOW, MEDIUM, HIGH (default) or XHIGH; MINIMAL and thinking_budget return 400. XHIGH is left out of efforts because the app's Google backend sends HIGH for every effort above medium. Implicit caching only. ACTION REQUIRED 2027-01-12: Google starts billing Gemini 4 cache writes at 1.25x input (3.75 USD per Mtok). Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 54.91,
+        "tokens_per_task": {
+          "input": 4848,
+          "cache_read": 2690911,
+          "cache_write": 245456,
+          "output": 50000
+        },
+        "effort": "medium",
+        "variant": "gemini-4-neon-medium"
+      }
     },
     "gemini-4-argon": {
       "display_name": "Gemini 4 Argon",
@@ -2290,12 +2599,23 @@
         ]
       },
       "sort": 83,
-      "input_cents_per_mtok": 220,
-      "cached_cents_per_mtok": 11,
-      "output_cents_per_mtok": 1100,
+      "input_cents_per_mtok": 440,
+      "cached_cents_per_mtok": 22,
+      "output_cents_per_mtok": 2200,
       "manual_only": true,
       "manual_only_reason": "Vertex AI EU multi-region entry; non-global price (+10% uplift); maintained manually",
-      "notes": "Added 2026-10-23 from the Vertex pricing page, 'Gemini 4 Argon* through November 30, 2026' table (Non-global 2.2/0.11/11.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as the 3.x Flash rows). ACTION REQUIRED 2026-12-01: becomes 440/22/2200. Not seed_default: orgs opt in."
+      "notes": "Added 2026-10-23 from the Vertex pricing page, 'Gemini 4 Argon* through November 30, 2026' table (Non-global 2.2/0.11/11.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as the 3.x Flash rows). Not seed_default: orgs opt in. CHANGED 2026-12-16: the introductory credit ended 2026-11-30. The Vertex pricing page's 'Gemini 4 Argon (Starting December 1, 2026)' table reads Non-global 4.40/0.22/22.00 USD per Mtok (cache write N/A), so the row is now 440/22/2200. It billed half the list rate from 2026-12-01 until this change.",
+      "benchmark": {
+        "intelligence_index": 47.71,
+        "tokens_per_task": {
+          "input": 4412,
+          "cache_read": 8439393,
+          "cache_write": 1228893,
+          "output": 100407
+        },
+        "effort": "medium",
+        "variant": "gemini-4-argon-medium"
+      }
     },
     "gemini-4-argon-global": {
       "display_name": "Gemini 4 Argon",
@@ -2337,12 +2657,23 @@
         ]
       },
       "sort": 86,
-      "input_cents_per_mtok": 200,
-      "cached_cents_per_mtok": 10,
-      "output_cents_per_mtok": 1000,
+      "input_cents_per_mtok": 400,
+      "cached_cents_per_mtok": 20,
+      "output_cents_per_mtok": 2000,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price; maintained manually",
-      "notes": "Added 2026-10-23 from the Vertex pricing page, 'Gemini 4 Argon* through November 30, 2026' table (Global 2.0/0.1/10.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as the 3.x Flash rows). ACTION REQUIRED 2026-12-01: becomes 400/20/2000. Not seed_default: orgs opt in."
+      "notes": "Added 2026-10-23 from the Vertex pricing page, 'Gemini 4 Argon* through November 30, 2026' table (Global 2.0/0.1/10.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as the 3.x Flash rows). Not seed_default: orgs opt in. CHANGED 2026-12-16: the introductory credit ended 2026-11-30. The Vertex pricing page's 'Gemini 4 Argon (Starting December 1, 2026)' table reads Global 4.00/0.20/20.00 USD per Mtok (cache write N/A), so the row is now 400/20/2000. It billed half the list rate from 2026-12-01 until this change.",
+      "benchmark": {
+        "intelligence_index": 47.71,
+        "tokens_per_task": {
+          "input": 4412,
+          "cache_read": 8439393,
+          "cache_write": 1228893,
+          "output": 100407
+        },
+        "effort": "medium",
+        "variant": "gemini-4-argon-medium"
+      }
     },
     "gemini-4-carbon": {
       "display_name": "Gemini 4 Carbon",
@@ -2387,12 +2718,23 @@
         "quality"
       ],
       "sort": 87,
-      "input_cents_per_mtok": 220,
-      "cached_cents_per_mtok": 11,
-      "output_cents_per_mtok": 1100,
+      "input_cents_per_mtok": 440,
+      "cached_cents_per_mtok": 22,
+      "output_cents_per_mtok": 2200,
       "manual_only": true,
       "manual_only_reason": "Vertex AI EU multi-region entry; non-global price (+10% uplift); maintained manually",
-      "notes": "Added 2026-11-11 for the model GA on 2026-11-10, from the Vertex pricing page 'Gemini 4 Carbon* through November 30, 2026' table (Non-global 2.2/0.11/11.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as Gemini 4 Argon and the 3.x Flash rows). ACTION REQUIRED 2026-12-01: becomes 440/22/2200. Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for the model GA on 2026-11-10, from the Vertex pricing page 'Gemini 4 Carbon* through November 30, 2026' table (Non-global 2.2/0.11/11.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as Gemini 4 Argon and the 3.x Flash rows). Not seed_default: orgs opt in. CHANGED 2026-12-16: the introductory credit ended 2026-11-30. The Vertex pricing page's 'Gemini 4 Carbon (Starting December 1, 2026)' table reads Non-global 4.40/0.22/22.00 USD per Mtok (cache write N/A), so the row is now 440/22/2200. It billed half the list rate from 2026-12-01 until this change. Lifecycle: Google lists Carbon under short-term availability (retirement on 45 days' notice), unlike Argon (2027-10-13 or later).",
+      "benchmark": {
+        "intelligence_index": 58.36,
+        "tokens_per_task": {
+          "input": 7114,
+          "cache_read": 8637704,
+          "cache_write": 692383,
+          "output": 103012
+        },
+        "effort": "medium",
+        "variant": "gemini-4-carbon-medium"
+      }
     },
     "gemini-4-carbon-global": {
       "display_name": "Gemini 4 Carbon",
@@ -2437,12 +2779,23 @@
         "quality"
       ],
       "sort": 88,
-      "input_cents_per_mtok": 200,
-      "cached_cents_per_mtok": 10,
-      "output_cents_per_mtok": 1000,
+      "input_cents_per_mtok": 400,
+      "cached_cents_per_mtok": 20,
+      "output_cents_per_mtok": 2000,
       "manual_only": true,
       "manual_only_reason": "Vertex AI global-region alias; global-endpoint price; maintained manually",
-      "notes": "Added 2026-11-11 for the model GA on 2026-11-10, from the Vertex pricing page 'Gemini 4 Carbon* through November 30, 2026' table (Global 2.0/0.1/10.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as Gemini 4 Argon and the 3.x Flash rows). ACTION REQUIRED 2026-12-01: becomes 400/20/2000. Not seed_default: orgs opt in."
+      "notes": "Added 2026-11-11 for the model GA on 2026-11-10, from the Vertex pricing page 'Gemini 4 Carbon* through November 30, 2026' table (Global 2.0/0.1/10.0 USD per Mtok; flat, no >200K tier). INTRODUCTORY, NET OF A 50% CREDIT (same mechanism as Gemini 4 Argon and the 3.x Flash rows). Not seed_default: orgs opt in. CHANGED 2026-12-16: the introductory credit ended 2026-11-30. The Vertex pricing page's 'Gemini 4 Carbon (Starting December 1, 2026)' table reads Global 4.00/0.20/20.00 USD per Mtok (cache write N/A), so the row is now 400/20/2000. It billed half the list rate from 2026-12-01 until this change. Lifecycle: Google lists Carbon under short-term availability (retirement on 45 days' notice), unlike Argon (2027-10-13 or later).",
+      "benchmark": {
+        "intelligence_index": 58.36,
+        "tokens_per_task": {
+          "input": 7114,
+          "cache_read": 8637704,
+          "cache_write": 692383,
+          "output": 103012
+        },
+        "effort": "medium",
+        "variant": "gemini-4-carbon-medium"
+      }
     },
     "oneai-embed": {
       "display_name": "oneAI Embed",
@@ -2525,17 +2878,7 @@
       "manual_only_reason": "xAI Grok on Vertex; no xAI text scraper in repo — maintained manually. Priced identically to grok-4.3-global: xAI publishes only global-region rates on Vertex, so the 1.10x non-global uplift that applies to Gemini and Claude does not apply here.",
       "input_cents_per_mtok_above_200k": 250,
       "cached_cents_per_mtok_above_200k": 40,
-      "output_cents_per_mtok_above_200k": 500,
-      "benchmark": {
-        "intelligence_index": 13.99,
-        "tokens_per_task": {
-          "input": 16496,
-          "cache_read": 251236,
-          "cache_write": 60859,
-          "output": 9122
-        },
-        "variant": "grok-4-3-non-reasoning"
-      }
+      "output_cents_per_mtok_above_200k": 500
     },
     "grok-4.3-global": {
       "display_name": "Grok 4.3",
@@ -2575,17 +2918,7 @@
       "output_cents_per_mtok_above_200k": 500,
       "manual_only": true,
       "manual_only_reason": "xAI Grok on Vertex; no xAI text scraper in repo — manage price manually",
-      "notes": "UPDATED 2026-07-08: added >200K premium tier (previously single-rate; long-context undercharged). Re-verified 2026-09-07 against the Vertex 'xAI's Grok models' table: 125/20/250, >200K 250/40/500. CORRECTION to a previous note that called the '-global' suffix cosmetic: resolveGrokLocation (grok/index.ts) DOES read it — the bare id routes to the Vertex 'eu' multi-region and this suffixed id routes to 'global'. The suffix is functional for routing; it just does not change the price, because xAI publishes no region split on Vertex. Tier boundary is STRICT > per the page footnote. App-side Vertex id is 'xai/grok-4.3'.",
-      "benchmark": {
-        "intelligence_index": 13.99,
-        "tokens_per_task": {
-          "input": 16496,
-          "cache_read": 251236,
-          "cache_write": 60859,
-          "output": 9122
-        },
-        "variant": "grok-4-3-non-reasoning"
-      }
+      "notes": "UPDATED 2026-07-08: added >200K premium tier (previously single-rate; long-context undercharged). Re-verified 2026-09-07 against the Vertex 'xAI's Grok models' table: 125/20/250, >200K 250/40/500. CORRECTION to a previous note that called the '-global' suffix cosmetic: resolveGrokLocation (grok/index.ts) DOES read it — the bare id routes to the Vertex 'eu' multi-region and this suffixed id routes to 'global'. The suffix is functional for routing; it just does not change the price, because xAI publishes no region split on Vertex. Tier boundary is STRICT > per the page footnote. App-side Vertex id is 'xai/grok-4.3'."
     },
     "grok-4.6": {
       "display_name": "Grok 4.6",
@@ -2635,18 +2968,7 @@
       "output_cents_per_mtok_above_200k": 1200,
       "manual_only": true,
       "manual_only_reason": "Vertex AI list price; no xAI text scraper in repo — maintained manually. xAI publishes only global-region rates on Vertex, so the EU wire id and the -global twin price identically — the 1.10x non-global uplift that applies to Gemini and Claude does not apply here.",
-      "notes": "Added 2026-09-04; >200K tier added 2026-09-07 (it was missing, so long-context requests billed at the base rate — roughly half). Vertex 'xAI's Grok models' table: 200/50/600, >200K 400/100/1200. Bare wire id routes to the Vertex 'eu' multi-region (resolveGrokLocation, grok/index.ts); priced identically to grok-4.6-global because xAI publishes no region split on Vertex. Tier boundary is STRICT > per the page footnote ('longer than 200K tokens') — do not add tier_boundary_inclusive, which exists only for Anthropic's '>=' wording. xAI publishes no cache-write rate, so cache_write falls back to the input rate. On app main (dbbae44dd, 2026-09-02), not in live release v2026.08.25; carries default: true. App-side Vertex id is 'xai/grok-4.6'.",
-      "benchmark": {
-        "intelligence_index": 42.84,
-        "tokens_per_task": {
-          "input": 16480,
-          "cache_read": 1074312,
-          "cache_write": 377705,
-          "output": 28466
-        },
-        "effort": "medium",
-        "variant": "grok-4-6-medium"
-      }
+      "notes": "Added 2026-09-04; >200K tier added 2026-09-07 (it was missing, so long-context requests billed at the base rate — roughly half). Vertex 'xAI's Grok models' table: 200/50/600, >200K 400/100/1200. Bare wire id routes to the Vertex 'eu' multi-region (resolveGrokLocation, grok/index.ts); priced identically to grok-4.6-global because xAI publishes no region split on Vertex. Tier boundary is STRICT > per the page footnote ('longer than 200K tokens') — do not add tier_boundary_inclusive, which exists only for Anthropic's '>=' wording. xAI publishes no cache-write rate, so cache_write falls back to the input rate. On app main (dbbae44dd, 2026-09-02), not in live release v2026.08.25; carries default: true. App-side Vertex id is 'xai/grok-4.6'."
     },
     "grok-4.6-global": {
       "display_name": "Grok 4.6",
@@ -2693,18 +3015,7 @@
       "output_cents_per_mtok_above_200k": 1200,
       "manual_only": true,
       "manual_only_reason": "Vertex AI list price; no xAI text scraper in repo — maintained manually. xAI publishes only global-region rates on Vertex, so the EU wire id and the -global twin price identically — the 1.10x non-global uplift that applies to Gemini and Claude does not apply here.",
-      "notes": "Added 2026-09-04; >200K tier added 2026-09-07 (it was missing, so long-context requests billed at the base rate). Vertex 'xAI's Grok models' table: 200/50/600, >200K 400/100/1200. Global endpoint via the '-global' suffix in resolveGrokLocation; identical to its EU twin because xAI publishes no region split on Vertex. Tier boundary is STRICT > per the page footnote. No cache-write rate published. On app main (dbbae44dd), not in live release v2026.08.25. App-side Vertex id is 'xai/grok-4.6'.",
-      "benchmark": {
-        "intelligence_index": 42.84,
-        "tokens_per_task": {
-          "input": 16480,
-          "cache_read": 1074312,
-          "cache_write": 377705,
-          "output": 28466
-        },
-        "effort": "medium",
-        "variant": "grok-4-6-medium"
-      }
+      "notes": "Added 2026-09-04; >200K tier added 2026-09-07 (it was missing, so long-context requests billed at the base rate). Vertex 'xAI's Grok models' table: 200/50/600, >200K 400/100/1200. Global endpoint via the '-global' suffix in resolveGrokLocation; identical to its EU twin because xAI publishes no region split on Vertex. Tier boundary is STRICT > per the page footnote. No cache-write rate published. On app main (dbbae44dd), not in live release v2026.08.25. App-side Vertex id is 'xai/grok-4.6'."
     },
     "grok-4.7": {
       "display_name": "Grok 4.7",
@@ -2752,7 +3063,18 @@
       "output_cents_per_mtok_above_200k": 1200,
       "manual_only": true,
       "manual_only_reason": "Vertex AI list price; no xAI text scraper in repo — maintained manually. xAI publishes only global-region rates on Vertex, so the EU wire id and the -global twin price identically.",
-      "notes": "Pre-provisioned 2026-09-21; promoted to active catalog row 2026-11-11 after Google published Grok 4.7 on the Vertex Partner Models pricing table (cloud.google.com/model-garden/partner-models/pricing): <=200K input $2.00 / cached $0.50 / output $6.00; >200K input $4.00 / cached $1.00 / output $12.00 (strict > at 200000). Bare wire id routes to the Vertex 'eu' multi-region; priced identically to grok-4.7-global because xAI publishes no region split on Vertex. Not seed_default: orgs opt in."
+      "notes": "Pre-provisioned 2026-09-21; promoted to active catalog row 2026-11-11 after Google published Grok 4.7 on the Vertex Partner Models pricing table (cloud.google.com/model-garden/partner-models/pricing): <=200K input $2.00 / cached $0.50 / output $6.00; >200K input $4.00 / cached $1.00 / output $12.00 (strict > at 200000). Bare wire id routes to the Vertex 'eu' multi-region; priced identically to grok-4.7-global because xAI publishes no region split on Vertex. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 35.18,
+        "tokens_per_task": {
+          "input": 7227,
+          "cache_read": 7222350,
+          "cache_write": 1024376,
+          "output": 89127
+        },
+        "effort": "high",
+        "variant": "grok-4-7-high"
+      }
     },
     "grok-4.7-global": {
       "display_name": "Grok 4.7",
@@ -2800,7 +3122,18 @@
       "output_cents_per_mtok_above_200k": 1200,
       "manual_only": true,
       "manual_only_reason": "Vertex AI list price; no xAI text scraper in repo — maintained manually.",
-      "notes": "Pre-provisioned 2026-09-21; promoted to active catalog row 2026-11-11 after Google published Grok 4.7 on the Vertex Partner Models pricing table: <=200K 200/50/600, >200K 400/100/1200. Global endpoint via the '-global' suffix. Not seed_default: orgs opt in."
+      "notes": "Pre-provisioned 2026-09-21; promoted to active catalog row 2026-11-11 after Google published Grok 4.7 on the Vertex Partner Models pricing table: <=200K 200/50/600, >200K 400/100/1200. Global endpoint via the '-global' suffix. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 35.18,
+        "tokens_per_task": {
+          "input": 7227,
+          "cache_read": 7222350,
+          "cache_write": 1024376,
+          "output": 89127
+        },
+        "effort": "high",
+        "variant": "grok-4-7-high"
+      }
     },
     "deepseek-v4-flash": {
       "display_name": "DeepSeek V4 Flash",
@@ -2924,16 +3257,61 @@
       "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI.",
       "notes": "Added 2026-10-14 as the successor to the DeepSeek V4 Flash rows, which weber.cloud is retiring. One alias that reasons by default; reasoning tokens bill as output. 1M context per weber.cloud's model info, verified with a 419K-token prompt.",
       "benchmark": {
-        "intelligence_index": 39.46,
+        "intelligence_index": 40.64,
         "tokens_per_task": {
-          "input": 12906,
-          "cache_read": 9737240,
-          "cache_write": 322138,
-          "output": 88574
+          "input": 3844,
+          "cache_read": 41836353,
+          "cache_write": 1186092,
+          "output": 207899
         },
         "effort": "max",
         "variant": "deepseek-v4-1-flash"
       }
+    },
+    "deepseek-v4.1-flash-1214": {
+      "display_name": "DeepSeek V4.1 Flash 1214",
+      "provider": "deepseek",
+      "hoster": "greenpt",
+      "location": "europe",
+      "status": "active",
+      "route": {
+        "backend": "greenpt",
+        "upstream_model": "deepseek-v4.1-flash-1214",
+        "region": "eu"
+      },
+      "context_window": 1000000,
+      "capabilities": [
+        "advanced",
+        "stream"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "DeepSeek's fast open-weight reasoning model (December 2026 snapshot) with tool calling and 1M context, served by GreenPT from EU data centres. EU-resident."
+      },
+      "purpose": {
+        "text": "Low-cost EU-hosted open-weight reasoning model for everyday coding, analysis and agentic work.",
+        "tier": 2,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "sort": 332,
+      "input_cents_per_mtok": 34,
+      "cached_cents_per_mtok": 7,
+      "output_cents_per_mtok": 134,
+      "manual_only": true,
+      "manual_only_reason": "GreenPT publishes these prices in EUR (docs.greenpt.ai/pricing); entered 1:1 in EUR cents, maintained manually by oneAI.",
+      "notes": "Added 2026-12-16 for the DeepSeek V4.1 Flash snapshot released 2026-12-14, which GreenPT added the same day: EUR 0.34 input / 0.07 cached / 1.34 output per 1M tokens (docs.greenpt.ai/pricing). Served by GreenPT from EU inference in France and Finland. GreenPT documents reasoning_effort none|minimal|low|medium|high|xhigh|max (docs.greenpt.ai/reasoning) and a 1M context; max output is not published, so the field is absent. GreenPT lists image input, but vision is not declared until it is verified live (see glm-5.3). Reasoning tokens bill as output. Not seed_default: orgs opt in."
     },
     "deepseek-v4-flash-max": {
       "display_name": "DeepSeek V4 Flash Max",
@@ -2970,18 +3348,7 @@
       "cached_cents_per_mtok": 50,
       "output_cents_per_mtok": 250,
       "manual_only": true,
-      "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI.",
-      "benchmark": {
-        "intelligence_index": 34.33,
-        "tokens_per_task": {
-          "input": 8675,
-          "cache_read": 4335597,
-          "cache_write": 166404,
-          "output": 62054
-        },
-        "effort": "max",
-        "variant": "deepseek-v4-flash"
-      }
+      "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI."
     },
     "qwen3.8-27b": {
       "display_name": "Qwen3.8 27B",
@@ -3024,16 +3391,17 @@
       "manual_only": true,
       "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI.",
       "benchmark": {
-        "intelligence_index": 27.55,
+        "intelligence_index": 17.5,
         "tokens_per_task": {
-          "input": 18468,
-          "cache_read": 4592949,
-          "cache_write": 1017409,
-          "output": 51943
+          "input": 5927,
+          "cache_read": 7105454,
+          "cache_write": 3058622,
+          "output": 88431
         },
         "effort": "medium",
         "variant": "qwen3-8-27b-medium"
-      }
+      },
+      "notes": "Lifecycle 2026-12-16: weber.cloud tags Qwen3.8 27B 'Legacy' (weber.cloud/ki-modelle.php), with no end date yet; qwen4-35b-a3b is its successor on weber.cloud."
     },
     "qwen4-35b-a3b": {
       "display_name": "Qwen4 35B-A3B",
@@ -3077,7 +3445,18 @@
       "output_cents_per_mtok": 50,
       "manual_only": true,
       "manual_only_reason": "weber.cloud publishes no per-token API pricing to scrape; this row is maintained manually by oneAI.",
-      "notes": "Added 2026-12-06. Mixture of experts, 35B parameters with about 3B active per token. Reasons by default; reasoning tokens bill as output. Efforts checked against weber.cloud's /v1/responses: low, high and xhigh are accepted, medium, minimal and max are rejected with a 400. high is weber.cloud's default, and the app's default medium clamps up to it. The model takes images upstream, but the weber backend declares no image input, so the row carries no vision capability until the app changes that."
+      "notes": "Added 2026-12-06. Mixture of experts, 35B parameters with about 3B active per token. Reasons by default; reasoning tokens bill as output. Efforts checked against weber.cloud's /v1/responses: low, high and xhigh are accepted, medium, minimal and max are rejected with a 400. high is weber.cloud's default, and the app's default medium clamps up to it. The model takes images upstream, but the weber backend declares no image input, so the row carries no vision capability until the app changes that.",
+      "benchmark": {
+        "intelligence_index": 22.94,
+        "tokens_per_task": {
+          "input": 7076,
+          "cache_read": 14933176,
+          "cache_write": 5190449,
+          "output": 153323
+        },
+        "effort": "high",
+        "variant": "qwen4-35b-a3b-high"
+      }
     },
     "kimi-k3.1-pro": {
       "display_name": "Kimi K3.1 Pro",
@@ -3117,19 +3496,31 @@
         ]
       },
       "sort": 345,
-      "input_cents_per_mtok": 330,
-      "cached_cents_per_mtok": 82.5,
-      "output_cents_per_mtok": 1650,
+      "input_cents_per_mtok": 216,
+      "cached_cents_per_mtok": 24,
+      "output_cents_per_mtok": 1080,
       "manual_only": true,
       "manual_only_reason": "GreenPT publishes these prices in EUR (docs.greenpt.ai/model-cards); entered 1:1 in EUR cents, maintained manually by oneAI.",
-      "notes": "Added 2026-11-25. Served by GreenPT from EU inference in France and Finland. GreenPT documents reasoning_effort none|minimal|low|medium|high (docs.greenpt.ai/reasoning; anything else is a 400), a 1M context and 64k max output. GreenPT also lists image input, but vision is not declared until it is verified live (see glm-5.3). Reasoning tokens bill as output."
+      "notes": "Added 2026-11-25. Served by GreenPT from EU inference in France and Finland. GreenPT documents reasoning_effort none|minimal|low|medium|high (docs.greenpt.ai/reasoning; anything else is a 400), a 1M context and 64k max output. GreenPT also lists image input, but vision is not declared until it is verified live (see glm-5.3). Reasoning tokens bill as output. CHANGED 2026-12-16: GreenPT cut the price on 2026-12-15 (docs.greenpt.ai/support/changelog, docs.greenpt.ai/pricing) from EUR 3.30 / 0.825 / 16.50 to EUR 2.16 / 0.24 cached / 10.80 per 1M tokens; entered 1:1 as 216/24/1080.",
+      "benchmark": {
+        "intelligence_index": 46.55,
+        "tokens_per_task": {
+          "input": 8374,
+          "cache_read": 10510318,
+          "cache_write": 419999,
+          "output": 72239
+        },
+        "effort": "max",
+        "variant": "kimi-k3-1-pro"
+      }
     },
     "kimi-k3": {
       "display_name": "Kimi K3",
       "provider": "moonshotai",
       "hoster": "greenpt",
       "location": "europe",
-      "status": "active",
+      "status": "retired",
+      "replaced_by": "kimi-k3.1-pro",
       "route": {
         "backend": "greenpt",
         "upstream_model": "kimi-k3",
@@ -3161,12 +3552,12 @@
         ]
       },
       "sort": 350,
-      "input_cents_per_mtok": 330,
-      "cached_cents_per_mtok": 82.5,
-      "output_cents_per_mtok": 1650,
+      "input_cents_per_mtok": 216,
+      "cached_cents_per_mtok": 24,
+      "output_cents_per_mtok": 1080,
       "manual_only": true,
       "manual_only_reason": "GreenPT publishes these prices in EUR (docs.greenpt.ai/model-cards); entered 1:1 in EUR cents, maintained manually by oneAI.",
-      "notes": "Added 2026-10-16. Served by GreenPT (GreenPT BV, Utrecht) from EU inference in France (Scaleway, Paris) and Finland. Vision and tool calls verified live 2026-10-16; reasoning tokens bill as output."
+      "notes": "Added 2026-10-16. Served by GreenPT (GreenPT BV, Utrecht) from EU inference in France (Scaleway, Paris) and Finland. Vision and tool calls verified live 2026-10-16; reasoning tokens bill as output. RETIRED 2026-12-16, replaced_by kimi-k3.1-pro: GreenPT redirects kimi-k3 to kimi-k3.1-pro and bills it at that model's price from 2026-12-21, and answers 400 from 2027-01-04 (docs.greenpt.ai/support/changelog). Repriced to 216/24/1080 for any app version that still sends the id after the redirect."
     },
     "oneai-kimi-k3.1": {
       "display_name": "Kimi K3.1 Pro",
@@ -3252,7 +3643,18 @@
       "output_cents_per_mtok": 440,
       "manual_only": true,
       "manual_only_reason": "GreenPT publishes these prices in EUR (docs.greenpt.ai/model-cards); entered 1:1 in EUR cents, maintained manually by oneAI.",
-      "notes": "Added 2026-10-16. Served by GreenPT from EU inference in France and Finland. Text only: verified live 2026-10-16 that an attached image is silently dropped, so it is not declared vision."
+      "notes": "Added 2026-10-16. Served by GreenPT from EU inference in France and Finland. Text only: verified live 2026-10-16 that an attached image is silently dropped, so it is not declared vision.",
+      "benchmark": {
+        "intelligence_index": 23.11,
+        "tokens_per_task": {
+          "input": 1773,
+          "cache_read": 4630255,
+          "cache_write": 99890,
+          "output": 51986
+        },
+        "effort": "low",
+        "variant": "glm-5-3-low"
+      }
     },
     "glm-5.3-flash": {
       "display_name": "GLM-5.3 Flash",
@@ -3296,7 +3698,18 @@
       "output_cents_per_mtok": 44,
       "manual_only": true,
       "manual_only_reason": "GreenPT publishes these prices in EUR (docs.greenpt.ai/model-cards); entered 1:1 in EUR cents, maintained manually by oneAI.",
-      "notes": "Added 2026-10-16. Served by GreenPT from EU inference in France and Finland. GreenPT's card does not list vision, but image input was verified live 2026-10-16 (two-colour test image answered correctly, repeatably)."
+      "notes": "Added 2026-10-16. Served by GreenPT from EU inference in France and Finland. GreenPT's card does not list vision, but image input was verified live 2026-10-16 (two-colour test image answered correctly, repeatably).",
+      "benchmark": {
+        "intelligence_index": 27.74,
+        "tokens_per_task": {
+          "input": 8089,
+          "cache_read": 15879171,
+          "cache_write": 257462,
+          "output": 134205
+        },
+        "effort": "max",
+        "variant": "glm-5-3-flash"
+      }
     },
     "minimax-m3": {
       "display_name": "MiniMax M3",
@@ -3341,7 +3754,17 @@
       "output_cents_per_mtok": 220,
       "manual_only": true,
       "manual_only_reason": "GreenPT publishes these prices in EUR (docs.greenpt.ai/model-cards); entered 1:1 in EUR cents, maintained manually by oneAI.",
-      "notes": "Added 2026-10-16. Served by GreenPT from EU inference in France and Finland. Max output 64k per GreenPT's model card. Vision and tool calls verified live 2026-10-16."
+      "notes": "Added 2026-10-16. Served by GreenPT from EU inference in France and Finland. Max output 64k per GreenPT's model card. Vision and tool calls verified live 2026-10-16.",
+      "benchmark": {
+        "intelligence_index": 19.05,
+        "tokens_per_task": {
+          "input": 7411,
+          "cache_read": 15921932,
+          "cache_write": 594931,
+          "output": 91939
+        },
+        "variant": "minimax-m3"
+      }
     }
   },
   "transcription": {
@@ -3406,7 +3829,7 @@
         "image_input_cents_per_mtok": 1000,
         "output_cents_per_mtok": 4000
       },
-      "notes": "Per-image estimates from OpenAI calculator; NOT re-verified in the 2026-07-08 audit (image models out of scope). OpenAI bills per-token, so this is an approximation by design. token_pricing ADDED 2026-09-23 from OpenAI's image-model pricing table ($5.00/1M text input, $10.00/1M image input, $40.00/1M image output; no text output listed): the app now bills from the response's measured tokens and keeps this table only as the fallback when usage is missing."
+      "notes": "Per-image estimates from OpenAI calculator; NOT re-verified in the 2026-07-08 audit (image models out of scope). OpenAI bills per-token, so this is an approximation by design. token_pricing ADDED 2026-09-23 from OpenAI's image-model pricing table ($5.00/1M text input, $10.00/1M image input, $40.00/1M image output; no text output listed): the app now bills from the response's measured tokens and keeps this table only as the fallback when usage is missing. SHUT DOWN upstream (OpenAI deprecations page: gpt-image-1 on 2026-10-23, gpt-image-1-mini and gpt-image-1.5 on 2026-12-01); /v1/images/generations answers 400 'model does not exist' (2026-12-16). Kept because rows are never deleted."
     },
     "gpt-image-1-mini": {
       "provider": "openai",
@@ -3438,7 +3861,7 @@
         "image_input_cents_per_mtok": 250,
         "output_cents_per_mtok": 800
       },
-      "notes": "Not re-verified in the 2026-07-08 audit; see gpt-image-1. token_pricing ADDED 2026-09-23 from OpenAI's image-model pricing table ($2.00/1M text input, $2.50/1M image input, $8.00/1M image output; no text output listed). The per-image table stays as the fallback."
+      "notes": "Not re-verified in the 2026-07-08 audit; see gpt-image-1. token_pricing ADDED 2026-09-23 from OpenAI's image-model pricing table ($2.00/1M text input, $2.50/1M image input, $8.00/1M image output; no text output listed). The per-image table stays as the fallback. SHUT DOWN upstream (OpenAI deprecations page: gpt-image-1 on 2026-10-23, gpt-image-1-mini and gpt-image-1.5 on 2026-12-01); /v1/images/generations answers 400 'model does not exist' (2026-12-16). Kept because rows are never deleted."
     },
     "gpt-image-1.5": {
       "provider": "openai",
@@ -3471,7 +3894,7 @@
         "output_cents_per_mtok": 3200,
         "text_output_cents_per_mtok": 1000
       },
-      "notes": "Re-verified 2026-09-07 against the OpenAI image-generation guide's per-image table (Low 0.009/0.013/0.013, Medium 0.034/0.05/0.05, High 0.133/0.2/0.2 USD): all nine values match. 'auto' mirrors 'medium', the OpenAI default. token_pricing ADDED 2026-09-23 from OpenAI's image-model pricing table ($5.00/1M text input, $8.00/1M image input, $32.00/1M image output, $10.00/1M text output). gpt-image-1.5 is the only model here that reports text OUTPUT tokens (hidden reasoning, in usage.output_tokens_details.text_tokens), hence text_output_cents_per_mtok; an app build that does not know that field bills those tokens at the $32 image rate instead. The per-image table stays as the fallback."
+      "notes": "Re-verified 2026-09-07 against the OpenAI image-generation guide's per-image table (Low 0.009/0.013/0.013, Medium 0.034/0.05/0.05, High 0.133/0.2/0.2 USD): all nine values match. 'auto' mirrors 'medium', the OpenAI default. token_pricing ADDED 2026-09-23 from OpenAI's image-model pricing table ($5.00/1M text input, $8.00/1M image input, $32.00/1M image output, $10.00/1M text output). gpt-image-1.5 is the only model here that reports text OUTPUT tokens (hidden reasoning, in usage.output_tokens_details.text_tokens), hence text_output_cents_per_mtok; an app build that does not know that field bills those tokens at the $32 image rate instead. The per-image table stays as the fallback. SHUT DOWN upstream (OpenAI deprecations page: gpt-image-1 on 2026-10-23, gpt-image-1-mini and gpt-image-1.5 on 2026-12-01); /v1/images/generations answers 400 'model does not exist' (2026-12-16). Kept because rows are never deleted."
     },
     "gpt-image-2": {
       "provider": "openai",
@@ -3505,7 +3928,7 @@
       },
       "manual_only": true,
       "manual_only_reason": "gpt-image-2 is absent from the openai-images scraper's source: the image-generation guide publishes a LEGACY per-image table for gpt-image-1/1-mini/1.5 only, and directs gpt-image-2 users to an interactive calculator. These values come from the guide's separate size-comparison table and must be maintained by hand.",
-      "notes": "ADDED 2026-09-07 — the row was missing entirely while the model was live in the app's IMAGE_MODELS, so every gpt-image-2 generation billed 0 (computeImageCost returns 0 + a console.warn for an unknown model). Values are the OpenAI image-generation guide's per-image comparison table: Low $0.006/$0.005/$0.005, Medium $0.053/$0.041/$0.041, High $0.211/$0.165/$0.165 for 1024x1024 / 1024x1536 / 1536x1024. 'auto' mirrors 'medium' (pricing.ts resolves a null quality to 'auto'). CAVEAT: unlike the older GPT Image models, gpt-image-2 is billed purely per output token ($30.00/1M image output tokens) and 'supports thousands of valid resolutions', so these three sizes are only the subset this schema can express — the guide also warns a larger non-square resolution can produce FEWER tokens than a smaller square one. Correct for the sizes the app actually sends; re-verify if a resolution selector beyond these three is added."
+      "notes": "ADDED 2026-09-07 — the row was missing entirely while the model was live in the app's IMAGE_MODELS, so every gpt-image-2 generation billed 0 (computeImageCost returns 0 + a console.warn for an unknown model). Values are the OpenAI image-generation guide's per-image comparison table: Low $0.006/$0.005/$0.005, Medium $0.053/$0.041/$0.041, High $0.211/$0.165/$0.165 for 1024x1024 / 1024x1536 / 1536x1024. 'auto' mirrors 'medium' (pricing.ts resolves a null quality to 'auto'). CAVEAT: unlike the older GPT Image models, gpt-image-2 is billed purely per output token ($30.00/1M image output tokens) and 'supports thousands of valid resolutions', so these three sizes are only the subset this schema can express — the guide also warns a larger non-square resolution can produce FEWER tokens than a smaller square one. Correct for the sizes the app actually sends; re-verify if a resolution selector beyond these three is added. ACTION REQUIRED 2027-02-10: OpenAI shuts gpt-image-2 down; the replacement is gpt-image-2.6-sunburst / -flare at the same token rates."
     },
     "gpt-image-2.5-sunburst": {
       "provider": "openai",
@@ -3674,6 +4097,43 @@
       "manual_only": true,
       "manual_only_reason": "Google image (Nano Banana 2.1); no image-pricing scraper in repo, per-token price re-expressed as flat per-image — manage manually.",
       "notes": "Nano Banana 2.1 (released 2026-10-06). Added 2026-11-11. Flat = 1K/1MP output image cost (1,120 tokens @ $30.00/1M image output tokens = $0.0336, rounded to 3.4 cents, matching gemini-3.1-flash-lite-image). App requests default 1K only. Re-verify if a 2K/4K selector is added (2K = 1,680 tokens = $0.0504; 4K = 3,780 tokens = $0.1134). Global-only."
+    },
+    "gemini-nano-banana-3": {
+      "provider": "google",
+      "type": "flat",
+      "cents_per_image": 3.4,
+      "manual_only": true,
+      "manual_only_reason": "Google image (Nano Banana 3); no image-pricing scraper in repo, per-token price re-expressed as flat per-image — manage manually.",
+      "notes": "Nano Banana 3 (GA 2026-12-08). Added 2026-12-16. Same token rates as Nano Banana 2.1 on the Vertex pricing page ($1.50 input / $0.15 cached / $7.50 text output / $30.00 per 1M image-output tokens). Flat = 1K output image (1,120 tokens @ $30.00/1M = $0.0336, rounded to 3.4 cents). Global endpoint only: no eu region, no data residency, no CMEK at launch."
+    },
+    "flux-3-image-klein": {
+      "provider": "bfl",
+      "type": "quality_size",
+      "pricing": {
+        "low": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        },
+        "medium": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        },
+        "high": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        },
+        "auto": {
+          "1024x1024": 0.9,
+          "1024x1536": 1.1,
+          "1536x1024": 1.1
+        }
+      },
+      "manual_only": true,
+      "manual_only_reason": "Black Forest Labs FLUX 3; no BFL scraper in repo. BFL prices FLUX 3 per image by resolution tier (768sq / 1k / 1.5k / 2k / 4k), so these per-size values are maintained by hand.",
+      "notes": "ADDED 2026-12-16. bfl.ai/pricing lists FLUX 3 Image Klein (5.6B, open weights) at $0.008 / $0.009 / $0.011 / $0.014 / $0.036 for 768sq / 1k / 1.5k / 2k / 4k. Measured on api.eu.bfl.ai from the staging container on 2026-12-16 via the submit response's `cost` (credits; 1 credit = 1 cent, checked against flux-2-klein-4b, which billed 1.4 credits for its $0.014 list price): width/height 1024x1024 = 0.9, 1024x1536 = 1.1, resolution 1k = 0.9, and an edit with one 1024x1024 reference image in `images[]` = 0.9, so a reference image is not billed on top. 1536x1024 is the same 1.5k tier as 1024x1536. API id `flux-3-image-klein` (POST /v1/flux-3-image-klein). It differs from FLUX.2 on the wire: reference images go in `images` (string or array, up to 10), output_format is jpeg or png only (webp → 422), unknown fields are refused (additionalProperties false, so `input_image` → 422), and the poll status passes through `Generating` before `Ready`. FLUX has no quality tiers; all four quality keys are mandatory anyway (see flux-2-klein-4b)."
     },
     "flux-2-klein-4b": {
       "provider": "bfl",
