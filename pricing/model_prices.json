@@ -15,7 +15,7 @@
     "notes": "One typical oneAI request: the workload the chat model picker's cost-to-capability meter prices every row at, in place of the Artificial Analysis benchmark task, whose millions of cache reads per task make a row's cache rate decide its whole cost. Display only, never read by billing. input_tokens and output_tokens are per request. A row's output is scaled by its benchmark's output tokens per task over reference_output_tokens_per_task (the median over the active benchmarked rows), so a verbose model costs more. cache_hit_share is the share of input served from cache, per hoster, with default for every hoster not listed; weber.cloud reports no cache hits. basis 'estimate' until the figures are measured from llm_usage (see README.md, Cost profile).",
     "input_tokens": 30000,
     "output_tokens": 1500,
-    "reference_output_tokens_per_task": 50000,
+    "reference_output_tokens_per_task": 50993,
     "cache_hit_share": {
       "default": 0.6,
       "weber": 0
@@ -1797,6 +1797,62 @@
         },
         "effort": "medium",
         "variant": "mistral-large-4-medium"
+      }
+    },
+    "zai-glm-5-4": {
+      "display_name": "GLM-5.4",
+      "provider": "zai",
+      "hoster": "mistral",
+      "location": "europe",
+      "status": "active",
+      "route": {
+        "backend": "mistral",
+        "upstream_model": "zai-glm-5-4",
+        "region": "eu"
+      },
+      "context_window": 1048576,
+      "max_output_tokens": 128000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "Z.ai's flagship reasoning model with agentic tool use, image input and 1M context, served on Mistral's API. EU-resident."
+      },
+      "purpose": {
+        "text": "Open-weight frontier reasoning model for agentic tool use, coding and analysis.",
+        "tier": 2,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "sort": 117,
+      "input_cents_per_mtok": 140,
+      "cached_cents_per_mtok": 14,
+      "output_cents_per_mtok": 440,
+      "manual_only": true,
+      "manual_only_reason": "Z.ai GLM-5.4 served by Mistral; maintained manually from Mistral's GLM-5.4 announcement and price list.",
+      "notes": "Added 2026-12-16 for GLM-5.4 (Z.ai, released 2026-12-02), served on Mistral's API as zai-glm-5-4 (mistral.ai/news/glm-5-4): $1.40 input / $0.14 cached / $4.40 output per 1M tokens, 1M context, 128K output, image input. Verified live against api.eu.mistral.ai 2026-12-16: an image reaches the model (prompt tokens rise against a text-only baseline), a function tool is called, and reasoning_effort accepts low, high and max only (none, medium and xhigh return 400 'supported values: low, high, max'). Priced at Mistral's list rate like the other Mistral rows; the EU host's 1.1x follows with the Mistral EU-endpoint switch. Not seed_default: orgs opt in.",
+      "benchmark": {
+        "intelligence_index": 35.86,
+        "tokens_per_task": {
+          "input": 7628,
+          "cache_read": 10726421,
+          "cache_write": 182010,
+          "output": 56242
+        },
+        "effort": "high",
+        "variant": "glm-5-4-high"
       }
     },
     "mistral-euaiact-finetuned": {

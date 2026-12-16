@@ -335,6 +335,7 @@ Reasoning models are measured at several efforts, and the score moves a lot with
 | `grok-4.7` (+ `-global`) | `high` | medium not measured; low and high are equally close, high is xAI's default |
 | `qwen4-35b-a3b` | `high` | weber.cloud rejects medium; high is its default |
 | `glm-5.3` | `low` | medium not measured; the other variant is max |
+| `zai-glm-5-4` | `high` | the model rejects medium; high is one step away |
 | `gemini-3.5-flash-lite` (+ `-global`), `mistral-medium-latest` | single measured variant (`high`) | only variant published |
 | `kimi-k3.1-pro`, `glm-5.3-flash` | single measured variant (`max`) | only variant published |
 | `minimax-m3` | single measured variant | only variant published |
