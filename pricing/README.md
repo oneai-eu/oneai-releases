@@ -186,7 +186,7 @@ Three rules for maintaining it:
 
 A row that carries `status` is a **catalog row**: besides its prices it describes everything oneAI needs to offer the model - how the gateway reaches it, what it can do, where it appears in the pickers and which plan rules apply. A row without `status` is **price-only**: it is billed when used (the internal `oneai-*` models, or a model priced ahead of its launch) but never offered.
 
-oneAI reads the chat catalog rows on every catalog refresh, so a model is added, retired or re-defaulted here without an app release. **Image models are not read from here yet**: the app still takes its image list from its own code, and the image catalog fields (see "Image models") are kept in step with it until the app release that switches over.
+oneAI reads the chat catalog rows on every catalog refresh, so a model is added, retired or re-defaulted here without an app release. Image catalog rows work the same way from the first app release after v2026.12.13 (oneai#4732). Older releases, including on-prem installs, still take their image list from their own code and read only an image row's prices, so a new image model reaches them only after an upgrade.
 
 ### Fields
 
@@ -339,6 +339,8 @@ An image row that carries `status` is an **image catalog row**, on the same life
 | `flux3` | `bfl` | `eu` (`api.eu.bfl.ai`) | `sizes` without `auto`; one image per request | jpeg (FLUX 3 refuses webp) |
 
 The output format follows the API and is always the provider's own encoding, never re-encoded, so the provider's C2PA label reaches the user.
+
+The app reads image rows one by one. A row it cannot read (an unknown `api`, a `region` other than its API's, no size or tier it knows) is left out and logged, and the other rows still load. A document without exactly one active `default` and one active `free_plan` row leaves the app on the image catalog it last loaded; it keeps applying the document's prices.
 
 Checked by `_scripts/validate.ts`:
 
