@@ -3801,6 +3801,30 @@
   "images": {
     "gpt-image-1": {
       "provider": "openai",
+      "display_name": "GPT Image 1",
+      "status": "retired",
+      "replaced_by": "gpt-image-2.6-sunburst",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-1",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 1000,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -3833,6 +3857,30 @@
     },
     "gpt-image-1-mini": {
       "provider": "openai",
+      "display_name": "GPT Image 1 Mini",
+      "status": "retired",
+      "replaced_by": "gpt-image-2.6-sunburst",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-1-mini",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 1010,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -3865,6 +3913,30 @@
     },
     "gpt-image-1.5": {
       "provider": "openai",
+      "display_name": "GPT Image 1.5",
+      "status": "retired",
+      "replaced_by": "gpt-image-2.6-sunburst",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-1.5",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 1020,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -3898,6 +3970,29 @@
     },
     "gpt-image-2": {
       "provider": "openai",
+      "display_name": "GPT Image 2",
+      "status": "active",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-2",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 10,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -3932,6 +4027,29 @@
     },
     "gpt-image-2.5-sunburst": {
       "provider": "openai",
+      "display_name": "GPT Image 2.5 Sunburst",
+      "status": "active",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-2.5-sunburst",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 20,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -3966,6 +4084,29 @@
     },
     "gpt-image-2.5-flare": {
       "provider": "openai",
+      "display_name": "GPT Image 2.5 Flare",
+      "status": "active",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-2.5-flare",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 30,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4000,6 +4141,32 @@
     },
     "gpt-image-2.6-sunburst": {
       "provider": "openai",
+      "display_name": "GPT Image 2.6 Sunburst",
+      "status": "active",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-2.6-sunburst",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "policy": {
+        "default": true
+      },
+      "sort": 40,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4034,6 +4201,29 @@
     },
     "gpt-image-2.6-flare": {
       "provider": "openai",
+      "display_name": "GPT Image 2.6 Flare",
+      "status": "active",
+      "route": {
+        "api": "openai",
+        "upstream_model": "gpt-image-2.6-flare",
+        "region": "global"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024",
+        "auto"
+      ],
+      "qualities": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "max_n": 10,
+      "editing": true,
+      "background": true,
+      "sort": 50,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4068,6 +4258,26 @@
     },
     "gemini-3-pro-image": {
       "provider": "google",
+      "display_name": "Nano Banana Pro",
+      "status": "active",
+      "route": {
+        "api": "gemini",
+        "upstream_model": "gemini-3-pro-image",
+        "region": "global"
+      },
+      "aspect_ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 60,
       "type": "flat",
       "cents_per_image": 13.4,
       "manual_only": true,
@@ -4076,6 +4286,26 @@
     },
     "gemini-3.1-flash-image": {
       "provider": "google",
+      "display_name": "Nano Banana 2",
+      "status": "active",
+      "route": {
+        "api": "gemini",
+        "upstream_model": "gemini-3.1-flash-image",
+        "region": "global"
+      },
+      "aspect_ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 70,
       "type": "flat",
       "cents_per_image": 6.7,
       "manual_only": true,
@@ -4084,6 +4314,26 @@
     },
     "gemini-3.1-flash-lite-image": {
       "provider": "google",
+      "display_name": "Nano Banana 2 Lite",
+      "status": "active",
+      "route": {
+        "api": "gemini",
+        "upstream_model": "gemini-3.1-flash-lite-image",
+        "region": "global"
+      },
+      "aspect_ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 80,
       "type": "flat",
       "cents_per_image": 3.4,
       "manual_only": true,
@@ -4092,6 +4342,26 @@
     },
     "gemini-nano-banana-2.1": {
       "provider": "google",
+      "display_name": "Nano Banana 2.1",
+      "status": "active",
+      "route": {
+        "api": "gemini",
+        "upstream_model": "gemini-nano-banana-2.1",
+        "region": "global"
+      },
+      "aspect_ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 90,
       "type": "flat",
       "cents_per_image": 3.4,
       "manual_only": true,
@@ -4100,6 +4370,26 @@
     },
     "gemini-nano-banana-3": {
       "provider": "google",
+      "display_name": "Nano Banana 3",
+      "status": "active",
+      "route": {
+        "api": "gemini",
+        "upstream_model": "gemini-nano-banana-3",
+        "region": "global"
+      },
+      "aspect_ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 100,
       "type": "flat",
       "cents_per_image": 3.4,
       "manual_only": true,
@@ -4108,6 +4398,24 @@
     },
     "flux-3-image-klein": {
       "provider": "bfl",
+      "display_name": "FLUX 3 Klein",
+      "status": "active",
+      "route": {
+        "api": "flux3",
+        "upstream_model": "flux-3-image-klein",
+        "region": "eu"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "policy": {
+        "free_plan": true
+      },
+      "sort": 160,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4137,6 +4445,21 @@
     },
     "flux-2-klein-4b": {
       "provider": "bfl",
+      "display_name": "FLUX.2 Klein 4B",
+      "status": "active",
+      "route": {
+        "api": "flux2",
+        "upstream_model": "flux-2-klein-4b",
+        "region": "eu"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 150,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4166,6 +4489,21 @@
     },
     "flux-2-klein-9b": {
       "provider": "bfl",
+      "display_name": "FLUX.2 Klein 9B",
+      "status": "active",
+      "route": {
+        "api": "flux2",
+        "upstream_model": "flux-2-klein-9b",
+        "region": "eu"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 140,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4195,6 +4533,21 @@
     },
     "flux-2-pro": {
       "provider": "bfl",
+      "display_name": "FLUX.2 Pro",
+      "status": "active",
+      "route": {
+        "api": "flux2",
+        "upstream_model": "flux-2-pro",
+        "region": "eu"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 120,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4224,6 +4577,21 @@
     },
     "flux-2-flex": {
       "provider": "bfl",
+      "display_name": "FLUX.2 Flex",
+      "status": "active",
+      "route": {
+        "api": "flux2",
+        "upstream_model": "flux-2-flex",
+        "region": "eu"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 130,
       "type": "quality_size",
       "pricing": {
         "low": {
@@ -4253,6 +4621,21 @@
     },
     "flux-2-max": {
       "provider": "bfl",
+      "display_name": "FLUX.2 Max",
+      "status": "active",
+      "route": {
+        "api": "flux2",
+        "upstream_model": "flux-2-max",
+        "region": "eu"
+      },
+      "sizes": [
+        "1024x1024",
+        "1024x1536",
+        "1536x1024"
+      ],
+      "max_n": 1,
+      "editing": true,
+      "sort": 110,
       "type": "quality_size",
       "pricing": {
         "low": {
