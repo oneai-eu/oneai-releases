@@ -328,22 +328,25 @@ Token counts rather than a cost are stored because they do not depend on price: 
 
 ### Which variant a row gets
 
-Reasoning models are measured at several efforts, and the score moves a lot with it (Opus 5.5: 42 at low, 58 at max). A row carries the variant matching what oneAI actually sends by default - reasoning effort **medium**, or the non-reasoning variant for a model the app runs without reasoning. Where that exact variant was not measured, the nearest measured one is used and `effort` says so. A row is left **without** a benchmark rather than guessed when no measured variant matches:
+Reasoning models are measured at several efforts, and the score moves a lot with it (Opus 5.5 on Index v5: 35 at low, 58 at max). A row carries the variant matching what oneAI actually sends by default - reasoning effort **medium**, or the non-reasoning variant for a model the app runs without reasoning. Where that exact variant was not measured, a variant **one effort step** away (`low` or `high`) or the model's **single published variant** is used, and `effort` says so. A variant two or more steps away (only `xhigh` or `max` measured) would overstate a medium-effort row by 10 to 20 points, so such a row is left **without** a benchmark rather than guessed:
 
 | Row | Variant used | Why |
 |---|---|---|
-| `gemini-3.6-flash`, `gemini-3.7-flash` (+ `-global`) | `high` | medium not measured (3.7 medium is only an estimate) |
-| `gemini-3.5-flash-lite` (+ `-global`) | single measured variant (`high`) | only variant published |
-| `deepseek-v4-flash-max` | DeepSeek V4 Flash **0731** (Max) | weber.cloud serves the 0731 snapshot |
-| `deepseek-v4.1-flash` | DeepSeek V4.1 Flash (Max) | weber.cloud runs it at its default thinking effort, which tracks high; only Max and non-reasoning were measured |
+| `grok-4.7` (+ `-global`) | `high` | medium not measured; low and high are equally close, high is xAI's default |
+| `qwen4-35b-a3b` | `high` | weber.cloud rejects medium; high is its default |
+| `glm-5.3` | `low` | medium not measured; the other variant is max |
+| `gemini-3.5-flash-lite` (+ `-global`), `mistral-medium-latest` | single measured variant (`high`) | only variant published |
+| `kimi-k3.1-pro`, `glm-5.3-flash` | single measured variant (`max`) | only variant published |
+| `minimax-m3` | single measured variant | only variant published |
+| `deepseek-v4.1-flash`, `oneai-standard` | DeepSeek V4.1 Flash (Max), now the 1214 snapshot | weber.cloud runs it at its default thinking effort, which tracks high; only Max is measured |
 | `claude-haiku-4-5` | Claude 4.5 Haiku (Reasoning) | runs with thinking enabled |
-| `grok-4.3` (+ `-global`) | Non-reasoning | the app runs it without reasoning |
-| *none*: `deepseek-v4-flash`, `deepseek-v4-flash-think` | - | only the 0420 snapshot was measured without/with high thinking |
-| *none*: `mistral-small-latest` | - | the non-reasoning variant the app uses is only an estimate |
-| *none*: `gpt-5.5-pro`, `grok-4.7` (+ `-global`), `mistral-euaiact-finetuned`, `oneai-*` | - | not scored, no medium variant, or not a public model |
-| *none*: `kimi-k3`, `glm-5.3`, `glm-5.3-flash`, `minimax-m3` | - | added 2026-10-16 without a benchmark; not yet read from Artificial Analysis |
-| *none*: `kimi-k3.1-pro` | - | added 2026-11-25 without a benchmark; not yet read from Artificial Analysis |
-| *none*: `qwen4-35b-a3b` | - | Artificial Analysis scores only the xhigh variant, on Index v5.0.2 rather than this file's version, and publishes no readable per-task token breakdown |
+| *none*: `gpt-6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `claude-opus-5`, `grok-4.6` (+ `-global`) | - | on Index v5 Artificial Analysis keeps only the `max` or `xhigh` variant of models it marks deprecated |
+| *none*: `gpt-5.6-sol`, `claude-sonnet-5`, `grok-4.3`, `gemini-3.6-flash`, `gemini-3.7-flash` (+ `-global`), `mistral-large-latest`, `deepseek-v4-flash*` | - | no Index v5 score at any effort |
+| *none*: `deepseek-v4.1-flash-1214` | - | GreenPT receives oneAI's effort, and only the max variant is measured |
+| *none*: `mistral-small-latest` | - | the non-reasoning variant the app uses has no score |
+| *none*: `gpt-5.5-pro`, `kimi-k3`, `mistral-euaiact-finetuned`, `oneai-*` | - | not scored, token split not published, or not a public model |
+
+Index v5 (2026-10-27) replaced most of v4's evaluations, so its scores are on a different scale: never mix versions in this file, re-score every row when `benchmark_source.version` changes. For six models (`gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-luna`, `claude-fable-5-2`, `claude-haiku-5-5` and `grok-4.7`, with their twins) Artificial Analysis' cost split does not add up at the prices it lists. Their `tokens_per_task` is reconstructed: `output` is Artificial Analysis' published figure, the prices are scaled by the ratio that figure implies, `cache_write` is priced at 1.25x the scaled input rate, and `cache_read` is the remainder of the published input total. `output`, the only figure the cost profile reads, is exact for every row.
 
 ### How the app turns it into a tier
 
