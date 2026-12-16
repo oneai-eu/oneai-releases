@@ -120,6 +120,7 @@ If a provider changes a price and the daily sync hasn't run yet:
   "images": {
     "<model-id>": {
       "provider": "...",
+      // catalog fields (status, route, sizes, policy, ...): see "Image models"
       "type": "quality_size" | "flat",
       "cents_per_image": number,       // when type=flat
       "pricing": {                      // when type=quality_size
@@ -185,7 +186,7 @@ Three rules for maintaining it:
 
 A row that carries `status` is a **catalog row**: besides its prices it describes everything oneAI needs to offer the model - how the gateway reaches it, what it can do, where it appears in the pickers and which plan rules apply. A row without `status` is **price-only**: it is billed when used (the internal `oneai-*` models, or a model priced ahead of its launch) but never offered.
 
-> **The app does not read these fields yet.** oneAI still takes its model list from its own code. The catalog fields are the target of that migration: they were generated from the app's code on 2026-10-06 and checked field by field against it, and they are kept in step with it until the app switches over. Until then, adding a catalog row here does not make a model appear.
+oneAI reads the chat catalog rows on every catalog refresh, so a model is added, retired or re-defaulted here without an app release. **Image models are not read from here yet**: the app still takes its image list from its own code, and the image catalog fields (see "Image models") are kept in step with it until the app release that switches over.
 
 ### Fields
 
@@ -296,12 +297,62 @@ Checked by `_scripts/validate.ts`:
 - `policy` only on active rows, and `replaced_by` always points at an active row
 - aliases and `sort` values are unique, and no alias is also a model key
 
+### Image models
+
+An image row that carries `status` is an **image catalog row**, on the same lifecycle as a chat row: `active` or `retired` with `replaced_by`, never deleted. Its prices stay where they were (`type`, `pricing` / `cents_per_image`, `token_pricing`), so every app version keeps billing it.
+
+```jsonc
+"<image-model-key>": {            // the billing key and the model id the app uses
+  "provider": "openai" | "google" | "bfl",   // must match route.api, see below
+  "display_name": string,
+  "status": "active" | "retired",
+  "replaced_by": string,          // retired rows only: the active successor
+  "description": { "en": string, "de": string },  // optional, de optional
+  "route": {
+    "api": "openai" | "gemini" | "flux2" | "flux3",
+    "upstream_model": string,     // the id sent to the provider (for BFL the endpoint path)
+    "region": "eu" | "global"     // fixed per api, see below
+  },
+  "sizes": ["1024x1024" | "1024x1536" | "1536x1024" | "auto"],  // openai, flux2, flux3
+  "qualities": ["low" | "medium" | "high" | "auto"],            // openai only
+  "aspect_ratios": ["1:1" | "2:3" | "3:2" | "3:4" | "4:3" | "9:16" | "16:9" | "21:9"],  // gemini only
+  "max_n": number,                // images per request, 1-10
+  "editing": boolean,             // also edits an image it is given
+  "background": boolean,          // optional, openai only: takes transparent / opaque
+  "policy": {                     // optional, active rows only
+    "default": true,              // the default image model: seeded for every new
+                                  // organization and used when nothing else is chosen
+    "free_plan": true             // the Free plan's image model: every Free request is
+                                  // generated with it, at its cheapest quality tier
+  },
+  "sort": number                  // position in the pickers, ascending
+}
+```
+
+`route.api` picks one of the request formats built into the app. Like a chat route it carries no host, URL or credential, and a new format (a fourth provider, a provider changing its wire) is an app change by design:
+
+| `api` | `provider` | `region` | sizing | output format |
+|---|---|---|---|---|
+| `openai` | `openai` | `global` | `sizes` (with `auto`) and `qualities`; `max_n` up to 10, `background` | webp |
+| `gemini` | `google` | `global` (Vertex global) | `aspect_ratios`; one image per request | png |
+| `flux2` | `bfl` | `eu` (`api.eu.bfl.ai`) | `sizes` without `auto`; one image per request | webp |
+| `flux3` | `bfl` | `eu` (`api.eu.bfl.ai`) | `sizes` without `auto`; one image per request | jpeg (FLUX 3 refuses webp) |
+
+The output format follows the API and is always the provider's own encoding, never re-encoded, so the provider's C2PA label reaches the user.
+
+Checked by `_scripts/validate.ts`:
+
+- exactly one active `default` row and exactly one active `free_plan` row
+- the `free_plan` row has a fixed per-image price (no `token_pricing`) of at most 2 cents at every size it offers, at its cheapest tier. The Free plan also caps images per day, so this bounds what a Free user's images cost
+- every size a `quality_size` row offers is priced in every tier
+- `policy` only on active rows, `replaced_by` always points at an active image row, and `sort` values are unique among image rows
+
 ## Validation
 
 Every PR, and every push to main that touches `pricing/`, runs `.github/workflows/validate-pricing.yml`:
 
 1. **Schema** - `schema.json` checks the shape of every row, including the price fields every app version requires. An unknown field fails, which catches typos.
-2. **Cross-row rules** - `_scripts/validate.ts` checks the plan rules above and compares with main: no key removed from `models`, `transcription`, `speech` or `images`, no catalog row turned back into a price-only row, no alias dropped.
+2. **Cross-row rules** - `_scripts/validate.ts` checks the plan and image rules above and compares with main: no key removed from `models`, `transcription`, `speech` or `images`, no catalog row (chat or image) turned back into a price-only row, no alias dropped.
 
 Run both locally before pushing:
 
