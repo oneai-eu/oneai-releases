@@ -397,6 +397,7 @@ Reasoning models are measured at several efforts, and the score moves a lot with
 | *none*: `gpt-6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `claude-opus-5`, `grok-4.6` (+ `-global`) | - | on Index v5 Artificial Analysis keeps only the `max` or `xhigh` variant of models it marks deprecated |
 | *none*: `gpt-5.6-sol`, `claude-sonnet-5`, `grok-4.3`, `gemini-3.6-flash`, `gemini-3.7-flash` (+ `-global`), `mistral-large-latest`, `deepseek-v4-flash*` | - | no Index v5 score at any effort |
 | *none*: `deepseek-v4.1-flash-1214` | - | GreenPT receives oneAI's effort, and only the max variant is measured |
+| *none*: `mistral-5-flash`, `mistral-5-nano` | - | Mistral receives oneAI's effort (medium clamps up to high); Artificial Analysis measures only Mistral 5 Flash at max, and Nano not yet |
 | *none*: `mistral-small-latest` | - | the non-reasoning variant the app uses has no score |
 | *none*: `gpt-5.5-pro`, `kimi-k3`, `mistral-euaiact-finetuned`, `oneai-*` | - | not scored, token split not published, or not a public model |
 

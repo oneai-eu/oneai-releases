@@ -1,6 +1,6 @@
 {
   "$schema": "./schema.json",
-  "version": "2026-12-16",
+  "version": "2026-12-18",
   "notes": "Prices in USD cents per 1,000,000 tokens (provider list prices). See README.md for the update process and the field reference. Per-model metadata: display_name (UI label), provider (the model's AUTHOR, e.g. anthropic), hoster (who serves the API we call, e.g. google-vertex), location (most specific hosting region: global | europe | germany | baden-wuerttemberg; each level implies the broader ones, so baden-wuerttemberg is also germany- and europe-hosted). location describes the DEFAULT SaaS routing; compliance-authoritative residency stays with the app's routing code, which a deployment can repoint. Anthropic entries split plain input (input_cents_per_mtok = base 1x) from cache writes (cache_write_cents_per_mtok = 5m cache-write rate); requires app >= cache-write-bucket release. An image entry may additionally carry token_pricing (text_input_cents_per_mtok / image_input_cents_per_mtok / output_cents_per_mtok): where the provider bills images per token and publishes no per-image table, the app prices from the token counts the response reports and falls back to the per-image table only when that usage is missing. tier_threshold_tokens overrides the default 200k tier boundary; tier_boundary_inclusive=true means >= instead of >. Field names *_above_200k are legacy labels: the real boundary is tier_threshold_tokens when set.",
   "benchmark_source": {
     "name": "Artificial Analysis Intelligence Index",
@@ -1854,6 +1854,98 @@
         "effort": "high",
         "variant": "glm-5-4-high"
       }
+    },
+    "mistral-5-flash": {
+      "display_name": "Mistral 5 Flash",
+      "provider": "mistral",
+      "hoster": "mistral",
+      "location": "europe",
+      "status": "active",
+      "route": {
+        "backend": "mistral",
+        "upstream_model": "mistral-5-flash",
+        "region": "eu"
+      },
+      "context_window": 1048576,
+      "max_output_tokens": 256000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "Mistral's open-weight reasoning model with image input, tool use and 1M context for coding, analysis and agentic work at a low price. Preview. EU-resident.",
+        "de": "Das Open-Weight-Reasoning-Modell von Mistral mit Bildeingabe, Tool-Nutzung und 1 Mio. Tokens Kontext für Programmierung, Analyse und agentische Aufgaben zu einem niedrigen Preis. Vorschau. EU-resident."
+      },
+      "purpose": {
+        "text": "Low-cost EU-hosted open-weight reasoning model with image input and 1M context for coding, analysis and agentic tool use.",
+        "tier": 2,
+        "great_for": [
+          "development",
+          "research",
+          "data_analysis"
+        ]
+      },
+      "sort": 119,
+      "input_cents_per_mtok": 21,
+      "cached_cents_per_mtok": 2.5,
+      "output_cents_per_mtok": 60,
+      "manual_only": true,
+      "manual_only_reason": "Mistral 5 Flash (v5.0, public preview); maintained manually from Mistral's announcement and price list.",
+      "notes": "Added 2026-12-18 for Mistral 5 Flash (v5.0, public preview, released 2026-12-17, mistral.ai/news/mistral-5), an open-weight Mixture-of-Experts model (422B parameters, 24B active) pretrained with NVIDIA and post-trained by Mistral. Read from docs.mistral.ai/inference/pricing: $0.21 input / $0.025 cached / $0.60 output per 1M tokens; 1M context and 256K output from docs.mistral.ai/models/mistral-5-flash. Verified live against api.eu.mistral.ai 2026-12-18: GET /v1/models lists mistral-5-flash (alias mistral-5-0-flash) with a 1,048,576 context and vision, function calling and reasoning; an image reaches the model (+12 prompt tokens against a text-only baseline, and it names the image's colour), a function tool is called, and reasoning_effort accepts low, high and max only (none, medium and xhigh return 400 'supported values: low, high, max'). It reasons by default, also without reasoning_effort; reasoning tokens bill as output. The app's default medium clamps up to high. Preview: Mistral may change the model before GA, re-verify prices and limits then. Priced at Mistral's list rate like the other Mistral rows. Not seed_default: orgs opt in."
+    },
+    "mistral-5-nano": {
+      "display_name": "Mistral 5 Nano",
+      "provider": "mistral",
+      "hoster": "mistral",
+      "location": "europe",
+      "status": "active",
+      "route": {
+        "backend": "mistral",
+        "upstream_model": "mistral-5-nano",
+        "region": "eu"
+      },
+      "context_window": 1048576,
+      "max_output_tokens": 256000,
+      "capabilities": [
+        "advanced",
+        "stream",
+        "vision"
+      ],
+      "reasoning": {
+        "efforts": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "description": {
+        "en": "Mistral's small, fast open-weight reasoning model with image input and 1M context for everyday tasks and long documents. Preview. EU-resident.",
+        "de": "Das kleine, schnelle Open-Weight-Reasoning-Modell von Mistral mit Bildeingabe und 1 Mio. Tokens Kontext für alltägliche Aufgaben und lange Dokumente. Vorschau. EU-resident."
+      },
+      "purpose": {
+        "text": "Fast, very low-cost EU-hosted reasoning model with image input and 1M context for everyday tasks and long documents.",
+        "tier": 1,
+        "great_for": [
+          "marketing",
+          "customer_support",
+          "content_creation"
+        ]
+      },
+      "sort": 118,
+      "input_cents_per_mtok": 10.5,
+      "cached_cents_per_mtok": 1.25,
+      "output_cents_per_mtok": 30,
+      "manual_only": true,
+      "manual_only_reason": "Mistral 5 Nano (v5.0, public preview); maintained manually from Mistral's announcement and price list.",
+      "notes": "Added 2026-12-18 for Mistral 5 Nano (v5.0, public preview, released 2026-12-17, mistral.ai/news/mistral-5), an open-weight Mixture-of-Experts model (95B parameters, 6.7B active) pretrained with NVIDIA and post-trained by Mistral. Read from docs.mistral.ai/inference/pricing: $0.105 input / $0.0125 cached / $0.30 output per 1M tokens; 1M context and 256K output from docs.mistral.ai/models/mistral-5-nano. Verified live against api.eu.mistral.ai 2026-12-18: GET /v1/models lists mistral-5-nano (alias mistral-5-0-nano) with a 1,048,576 context and vision, function calling and reasoning; an image reaches the model (+12 prompt tokens against a text-only baseline, and it names the image's colour), a function tool is called, and reasoning_effort accepts low, high and max only (none, medium and xhigh return 400 'supported values: low, high, max'). It reasons by default, also without reasoning_effort; reasoning tokens bill as output. The app's default medium clamps up to high. Preview: Mistral may change the model before GA, re-verify prices and limits then. Priced at Mistral's list rate like the other Mistral rows. Not seed_default: orgs opt in."
     },
     "mistral-euaiact-finetuned": {
       "display_name": "Mistral EU AI Act Fine-tuned",
