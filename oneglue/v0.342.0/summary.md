@@ -1,0 +1,1 @@
+OneGlue v0.342.0: security and maintenance; the database, web server and runtime are on current versions with the latest security fixes; OneGlue is now built, checked and delivered entirely on our own infrastructure; features, usage, data and access do not change; the update makes OneGlue unavailable for a few minutes.

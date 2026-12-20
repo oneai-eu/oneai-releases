@@ -1,0 +1,30 @@
+{
+  "product": "oneglue",
+  "version": "v0.342.0",
+  "date": "2026-12-20",
+  "breaking": false,
+  "highlights": [
+    "The database, web server and runtime are on current versions with the latest security fixes.",
+    "OneGlue is now built, checked and delivered entirely on our own infrastructure.",
+    "Features, usage, data and access do not change; the update makes OneGlue unavailable for a few minutes."
+  ],
+  "categories": {
+    "features": 0,
+    "improvements": 1,
+    "fixes": 0,
+    "security": 1
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_fr": "changelog_fr.md",
+    "summary": "summary.md"
+  }
+}
