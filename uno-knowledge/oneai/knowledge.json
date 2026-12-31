@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "product": "oneai",
-  "release": "v2026.12.13",
-  "previous_release": "v2026.11.23",
-  "updated_at": "2026-12-13T17:19:19.399Z",
+  "release": "v2026.12.31",
+  "previous_release": "v2026.12.13",
+  "updated_at": "2026-12-31T22:46:28.384Z",
   "topics": {
     "account-security": [
       {
@@ -19,12 +19,6 @@
         "text": "The assistant can create PowerPoint presentations (slide decks) in a chat. Where your organization or you have uploaded a company PowerPoint template, decks are exported in that template's own layouts, and you can ask for a specific template by name. You manage your own templates in your settings; an admin manages the organization-wide ones.",
         "since": "v2026.09.27",
         "updated": "v2026.09.27"
-      },
-      {
-        "id": "agents",
-        "text": "Agents are now part of Workflows, in the Workflows area of the sidebar and marked beta. A workflow is an automation you build on a canvas: it starts on demand, on a schedule or on its own, runs one or more agents that use your projects' knowledge and connected tools, and can pause for a person to approve an action before anything changes. Any agents you had before were carried over as your own private workflows, switched off until you turn them on.",
-        "since": "v2026.10.25",
-        "updated": "v2026.12.13"
       },
       {
         "id": "convert-document",
@@ -45,12 +39,6 @@
         "updated": "v2026.11.08"
       },
       {
-        "id": "agent-triggers",
-        "text": "Besides running on demand or on a schedule, a workflow can start on its own: when a file is added to a space, when a connected app reports an event, when you start it from a chat, or from a webhook with its own address and secret. You pick up to three triggers as you build the workflow.",
-        "since": "v2026.11.08",
-        "updated": "v2026.12.13"
-      },
-      {
         "id": "workflow-steps",
         "text": "A workflow is built from steps: an agent step that does the thinking, a step that turns its result into an HTML, PDF or Markdown file for later steps, an \"Ask for input\" step that pauses until you answer (with an optional email and time limit), an approval step, a branch that runs only when a condition holds, and a step that sets a value for later steps. A finishing step can email the result to chosen people and teams or save it to a space.",
         "since": "v2026.12.13",
@@ -69,16 +57,22 @@
         "updated": "v2026.11.23"
       },
       {
-        "id": "agent-sharing",
-        "text": "An agent you build in a workflow can be kept private or shared with a team or your whole organization. Where an org admin has turned it on, sharing an agent with a team or the organization, or changing a shared one, first needs an admin's approval, and until then only you can use it.",
-        "since": "v2026.11.23",
-        "updated": "v2026.12.13"
-      },
-      {
         "id": "skills-marketplace",
         "text": "When you build a workflow you can give an agent extra skills from a Skills marketplace, opened from the Workflows area. It offers skills checked by oneAI, skills your company has published, and your own. Where an org admin allows it, you can publish one of your own skills for your whole company to use.",
         "since": "v2026.12.13",
         "updated": "v2026.12.13"
+      },
+      {
+        "id": "browser-use",
+        "text": "In a chat the assistant can use a real web browser to get something done on a website: it opens pages, reads them, clicks, types and fills in forms. You watch it work live in a side panel with a step-by-step timeline, and can stop it at any time. It asks before it starts, and again before anything that cannot be undone, where you can allow one button on one site until the browser session ends. An organization admin can switch browser use off.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
+      },
+      {
+        "id": "workflow-triggers",
+        "text": "A workflow can start in several ways: on demand, on a schedule, when a file is added to a space, when a connected app reports a matching event, when you start it from a chat, or from a webhook with its own address and secret. You pick up to three of these as you build the workflow.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
       }
     ],
     "artifacts": [
@@ -123,6 +117,18 @@
         "text": "When you share an app with a public link, visitors see the version you marked as published. Changes you make afterwards stay as a draft until you publish them, so new visitors never see work in progress.",
         "since": "v2026.12.13",
         "updated": "v2026.12.13"
+      },
+      {
+        "id": "corporate-design",
+        "text": "Where an organization admin has set up a Corporate Design, the apps, documents and presentations the assistant makes carry the organization's colors, logo and fonts, and that design stays in the files you download (a document as PDF or Word, a presentation as PowerPoint). Depending on how the admin set it up, you may be able to turn the design off for a single item.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
+      },
+      {
+        "id": "app-templates",
+        "text": "You can save an app as a template for your whole organization to reuse, and start a new app from a template, either from the apps gallery or by asking in a chat. The maker of an app and organization admins can save an org template. Every gallery also includes a few ready-made starter apps from oneAI to begin from.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
       }
     ],
     "chats": [
@@ -155,6 +161,12 @@
         "text": "The chats, apps and artifacts lists have an \"All\" and \"Mine\" switch. \"All\" shows everything you can see, including items colleagues made in shared projects, and \"Mine\" narrows it to what you created.",
         "since": "v2026.12.13",
         "updated": "v2026.12.13"
+      },
+      {
+        "id": "voice-mode",
+        "text": "On paid plans you can hold a hands-free spoken conversation in a chat: start voice mode, speak, and the assistant talks its answers back. You can interrupt it at any time, and it asks you out loud to confirm before it acts. You can also talk to Uno by voice from the Uno panel. On every plan you can still dictate into the message box instead of typing.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
       }
     ],
     "compliance": [
@@ -168,9 +180,9 @@
     "getting-started": [
       {
         "id": "onboarding-tour",
-        "text": "New members get a short guided onboarding when they first sign in: it asks about your goals, offers an optional tour of the app, and then hands you to the assistant to get going. You can skip the tour if you already know oneAI.",
+        "text": "New members get a short onboarding when they first sign in: it asks about your goals and then hands you to the assistant to get started. The start page shows a brief \"Getting started\" checklist, such as starting your first chat, adding a space or file, and (for admins) inviting a colleague, which ticks itself off as you go and disappears once done.",
         "since": "v2026.10.25",
-        "updated": "v2026.10.25"
+        "updated": "v2026.12.31"
       },
       {
         "id": "org-switching",
@@ -195,14 +207,20 @@
         "text": "You can reset Uno to clear everything it has kept about you: all of your conversations with Uno and the facts it remembers about you. Your settings, and anything Uno created for you, stay. Open Uno's settings to do it. It affects only your own Uno.",
         "since": "v2026.11.23",
         "updated": "v2026.11.23"
+      },
+      {
+        "id": "activity-hub",
+        "text": "The notification bell groups what is new by day, with a \"Mark all as read\" button at the top. A separate Activity Hub gathers your running tasks, recent file uploads and any errors in one place, each row linking to where it happened.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
       }
     ],
     "integrations": [
       {
         "id": "mcp-servers-self-service",
-        "text": "Any member can add their own MCP (Model Context Protocol) server to bring its tools into chats: add it by its address and sign in with OAuth or a key. It becomes a space you own and can share with others. An admin can also offer ready-made MCP servers as templates you add with just your own key or sign-in, and can let members use an admin-approved external API with their own key.",
+        "text": "If your seat and the 'Add own MCP servers' right allow it, you can add your own MCP (Model Context Protocol) server to bring its tools into chats: add it by its address with OAuth or a key, from its own dialog or a chat's '+' menu ('Integrations & tools'). For each tool you can set whether it runs without asking, asks first, or always asks. An admin can offer ready-made servers as templates you add with just your own sign-in.",
         "since": "v2026.10.25",
-        "updated": "v2026.11.08"
+        "updated": "v2026.12.31"
       }
     ],
     "models": [
@@ -229,6 +247,14 @@
         "text": "Where your organization offers the Auto model, which picks a model for each message, an admin can set whether Auto leans toward lower cost or higher quality.",
         "since": "v2026.12.13",
         "updated": "v2026.12.13"
+      }
+    ],
+    "plans": [
+      {
+        "id": "guest-seats",
+        "text": "On the Team plan an admin can invite a guest: an outside collaborator who joins one single project for free and takes no seat. A guest can take part in that project, chatting, using what has been built there, and working with its data as far as allowed, but cannot create projects, apps, workflows, datasets or anything else of their own. How many guests are allowed grows with the number of paid seats.",
+        "since": "v2026.12.31",
+        "updated": "v2026.12.31"
       }
     ],
     "private-models": [
