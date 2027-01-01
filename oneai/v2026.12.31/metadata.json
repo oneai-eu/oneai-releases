@@ -1,0 +1,36 @@
+{
+  "product": "oneai",
+  "version": "v2026.12.31",
+  "date": "2027-01-01",
+  "github_release_url": "https://forgejo.onedeploy.dev/oneai/oneai/releases/tag/v2026.12.31",
+  "breaking": false,
+  "highlights": [
+    "KI-Agent surft im Browser – mit Rückfrage vor endgültigen Schritten",
+    "Preisliste 2027 und neue Sitzarten: Standard, Light, Max und Gast",
+    "Corporate Design Kits für Dokumente, Präsentationen und Word-Exporte",
+    "Space PreAudit: automatische Prüfung auf sensible Daten",
+    "Sprachmodus grundlegend überarbeitet"
+  ],
+  "categories": {
+    "features": 28,
+    "improvements": 0,
+    "fixes": 12,
+    "security": 0
+  },
+  "languages": [
+    "de",
+    "en",
+    "fr",
+    "es",
+    "it"
+  ],
+  "files": {
+    "changelog_de": "changelog_de.md",
+    "changelog_en": "changelog_en.md",
+    "changelog_fr": "changelog_fr.md",
+    "changelog_es": "changelog_es.md",
+    "changelog_it": "changelog_it.md",
+    "developer": "developer.md",
+    "summary": "summary.md"
+  }
+}

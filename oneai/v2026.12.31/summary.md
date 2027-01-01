@@ -1,0 +1,1 @@
+**v2026.12.31** — An AI agent that works in the browser and asks before taking irreversible steps, new seat types, automatic branding in documents, protection from sensitive data, and a reworked voice mode.

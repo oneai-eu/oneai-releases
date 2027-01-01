@@ -4,12 +4,13 @@ Changelogs for [OneAI](undefined).
 
 ## Latest Version
 
-**[v2026.12.13](v2026.12.13/changelog_en.md)** — released 2026-12-13
+**[v2026.12.31](v2026.12.31/changelog_en.md)** — released 2027-01-01
 
 ## All Releases
 
 | Version | Date | Breaking | Changelogs |
 |---------|------|----------|------------|
+| [v2026.12.31](oneai/v2026.12.31/changelog_en.md) | 2027-01-01 |  | [DE](oneai/v2026.12.31/changelog_de.md) · [EN](oneai/v2026.12.31/changelog_en.md) · [FR](oneai/v2026.12.31/changelog_fr.md) · [ES](oneai/v2026.12.31/changelog_es.md) · [IT](oneai/v2026.12.31/changelog_it.md) |
 | [v2026.12.13](oneai/v2026.12.13/changelog_en.md) | 2026-12-13 |  | [DE](oneai/v2026.12.13/changelog_de.md) · [EN](oneai/v2026.12.13/changelog_en.md) · [FR](oneai/v2026.12.13/changelog_fr.md) · [ES](oneai/v2026.12.13/changelog_es.md) · [IT](oneai/v2026.12.13/changelog_it.md) |
 | [v2026.11.08](oneai/v2026.11.08/changelog_en.md) | 2026-11-09 |  ⚠️ | [DE](oneai/v2026.11.08/changelog_de.md) · [EN](oneai/v2026.11.08/changelog_en.md) · [FR](oneai/v2026.11.08/changelog_fr.md) · [ES](oneai/v2026.11.08/changelog_es.md) · [IT](oneai/v2026.11.08/changelog_it.md) |
 | [v2026.10.25](oneai/v2026.10.25/changelog_en.md) | 2026-10-25 |  | [DE](oneai/v2026.10.25/changelog_de.md) · [EN](oneai/v2026.10.25/changelog_en.md) · [FR](oneai/v2026.10.25/changelog_fr.md) · [ES](oneai/v2026.10.25/changelog_es.md) · [IT](oneai/v2026.10.25/changelog_it.md) |
