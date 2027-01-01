@@ -3321,7 +3321,8 @@
       "context_window": 1000000,
       "capabilities": [
         "advanced",
-        "stream"
+        "stream",
+        "vision"
       ],
       "reasoning": {
         "efforts": [
@@ -3509,7 +3510,8 @@
       "context_window": 1048576,
       "capabilities": [
         "advanced",
-        "stream"
+        "stream",
+        "vision"
       ],
       "reasoning": {
         "efforts": [
